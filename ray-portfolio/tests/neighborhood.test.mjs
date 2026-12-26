@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { guestbook, validate } from '../server/guestbook.mjs'
 import { localStore, redisStore } from '../server/store.mjs'
 import { publicTrack, spotify } from '../server/spotify.mjs'
+import { visits } from '../server/visits.mjs'
 
 const store = () => localStore(mkdtempSync(join(tmpdir(), 'ray-test-')))
 async function serve(t, handler) {
@@ -16,6 +17,44 @@ async function serve(t, handler) {
   t.after(() => server.close())
   return 'http://127.0.0.1:' + server.address().port
 }
+
+test('the rooftop count persists and reads, links and invalid requests never increment it', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'ray-visits-'))
+  const url = await serve(t, visits(localStore(dir)))
+  const read = () => fetch(url).then(r => r.json())
+  const post = () => fetch(url, { method: 'POST', headers: { 'X-Neighborhood-Visit': '1' } })
+  assert.deepEqual(await read(), { count: 0 })
+  assert.equal((await fetch(url, { method: 'POST' })).status, 403)
+  assert.equal((await fetch(url, { method: 'DELETE' })).status, 405)
+  const first = await post()
+  assert.equal(first.headers.get('cache-control'), 'no-store')
+  assert.deepEqual(await first.json(), { count: 1 })
+  await Promise.all([post(), post(), post()])
+  assert.deepEqual(await read(), { count: 4 })
+  assert.equal(localStore(dir).visits(false), 4)
+})
+
+test('hosted visits use one atomic increment and keep previews separate', async t => {
+  const calls = []
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    const [verb, key] = JSON.parse(options.body)
+    calls.push([verb, key])
+    return Response.json({ result: verb === 'INCR' ? 13 : '12' })
+  })
+  const env = { UPSTASH_REDIS_REST_URL: 'https://example.invalid', UPSTASH_REDIS_REST_TOKEN: 'test' }
+  const live = redisStore(env)
+  assert.equal(await live.visits(false), 12)
+  assert.equal(await live.visits(true), 13)
+  await redisStore({ ...env, VERCEL_ENV: 'preview' }).visits(true)
+  assert.deepEqual(calls, [['GET', 'ray:visits'], ['INCR', 'ray:visits'], ['INCR', 'ray:visits:preview']])
+})
+
+test('missing storage never supplies a fabricated visit total', async t => {
+  const url = await serve(t, visits(redisStore({})))
+  const response = await fetch(url)
+  assert.equal(response.status, 503)
+  assert.deepEqual(await response.json(), {})
+})
 
 test('guestbook validates comments and names, including common disguises', () => {
   for (const text of [' ', 'x'.repeat(241), 'https://example.com', 'Sh!t', 'F.U.C.K', 'a$$hole', 'f u c k']) {
