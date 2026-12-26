@@ -1,5 +1,6 @@
 import { dish } from '../data/neighborhood'
 import { residents } from './residents'
+import { idleSkyline } from './skyline'
 
 export const layouts = {
   desktop: { width: 836, height: 522 },
@@ -27,7 +28,7 @@ async function loadImage(src: string) {
 
 async function loadScene(layout: Layout) {
   const path = '/neighborhood/' + layout
-  const [data, block, atlas, neighbors, cat] = await Promise.all([
+  const [data, block, atlas, neighbors, cat, skyline] = await Promise.all([
     fetch(path + '.json').then(response => {
       if (!response.ok) throw Error('Scene unavailable')
       return response.json() as Promise<Sheet>
@@ -36,8 +37,9 @@ async function loadScene(layout: Layout) {
     loadImage(path + '-sprites.webp'),
     loadImage('/neighborhood/neighbors.png').catch(() => undefined),
     layout === 'desktop' ? loadImage('/neighborhood/cat.png').catch(() => undefined) : undefined,
+    loadImage('/neighborhood/skyline-idle.png').catch(() => undefined),
   ])
-  return { ...data, block, atlas, neighbors, cat }
+  return { ...data, block, atlas, neighbors, cat, skyline }
 }
 
 export const layers = ['Sky', 'Clouds', 'Buildings', 'Lighting', 'Characters'] as const
@@ -121,6 +123,9 @@ export function mountStreet(canvas: HTMLCanvasElement, layout: Layout, controls:
     }
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
+    if (scene.skyline && !hidden.includes('Buildings')) {
+      idleSkyline(ctx, layout, scene.block, scene.skyline, tick, !hidden.includes('Lighting'))
+    }
     if (scene.neighbors) {
       residents(ctx, scene.neighbors, scene.cat, tick, open || progress > 0,
         !hidden.includes('Sky'), !hidden.includes('Characters'), light === 'Roof', compact)

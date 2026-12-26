@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog](CHANGELOG.md)
+[Changelog · v1.2.0](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
@@ -10,9 +10,11 @@ I build web apps, cloud services and software that talks to hardware. My portfol
 
 ## Explore the neighborhood
 
+Follow the gold pixel arrows to find places to visit. Watch the parked Skyline for a few seconds and you’ll see its taillights shimmer on the pavement and a puff of exhaust drift past the bumper.
+
 - The upstairs desk opens a three-lane update example at `#work/software-distribution`.
 - The arcade explores scoring, display timing and a touchscreen calibration fix at `#work/physical-scoring`.
-- The RR garage opens a story in the sky at `#work/neighborhood`. Choose Step inside for the layer inspector at `#work/neighborhood/workshop`.
+- Select the RR garage to watch Ray walk to the workbench while the story opens in the sky at `#work/neighborhood`. Choose **Step inside** for the layer inspector at `#work/neighborhood/workshop` or **Back to street** to walk back.
 - The dish opens a rooftop sensor simulation at `#work/satellite-lab`.
 - Select the office laptop for `#work/customer-accounts` or the arcade cabinet for `#work/animation-rendering`.
 
@@ -67,12 +69,19 @@ Run these commands from the `ray-portfolio` directory.
 React 19 renders the live text, navigation and project links. Canvas 2D draws a native-resolution street every 80 ms while visible. The actor, garage and street lighting have separate playback controls. Both compositions share the same renderer. Each uses its own coordinates for the artwork and the corresponding HTML links.
 
 - `src/components/street.ts` handles scene loading, timing and compositing.
+- `src/components/skyline.ts` uses a separate body outline for each layout to keep the wheels still. The taillights and exhaust share the street clock and respect pause and reduced motion.
 - `src/data/neighborhood.ts` supplies project text and interactive regions to the street and Work index.
 - `src/components/StoryExamples.tsx` runs local simulations and the workshop inspector. All examples use fictional data.
 - `src/sections/Room.tsx` pairs the story and controls with each scene. `src/components/camera.ts` animates a snapshot of the street on entry and return.
 - `public/rooms` contains room compositions, portrait crops, the frame strip and artwork for the rest of the page.
 - `public/neighborhood` contains the stills, scenery, sprite atlases and timing data. Keep editable masters and private review material outside the checkout.
 - Vite builds the TypeScript application, Tailwind CSS and section styles. The fonts are served locally.
+
+### Checking street animation changes
+
+Keep each layout’s sprite sheet and frame data together when exporting artwork. For example, `phone.json` contains the frame coordinates for `phone-sprites.webp`. Replacing just one can put the wrong artwork on screen.
+
+On desktop and a portrait phone, open the RR garage and check that Ray stops beside the open door facing the workbench. Try **Back to street** halfway through the walk and watch for jumps in Ray’s position or shadow. Pause the street to check that the Skyline stops moving too.
 
 ## Deployment
 
