@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0 — Behind the Screens — 2026-12-26
+
+### Added
+
+- Explore the desktop update builder in the upstairs office. Try a mixed-version rollout, reconnect a lane and see how the operator verifies that an update started successfully.
+- Follow a Royal Twenty-one throw across the touchscreen, projector and scoreboard. Correct the throw, watch card selection or try the axe detection example.
+- Compare historical and redesigned touchscreens for Krazy Darts Standard, Krazy Darts XL, Krazy Arrowz and Krazy Axes. Drag the divider or enlarge either view.
+- Inspect a Hit the Jackpot reel frame by frame and see how trimming transparent pixels reduced storage. Separate timing tests show local browser results for loading, touch response and video playback.
+- Open the RR workshop sketchbook to try a fictional delivery game, revise its rules with scripted suggestions and save an engineering brief.
+
+### Changed
+
+- The Work index now leads with software distribution, hardware integration and rendering performance. All seven stories are readable without running a demo.
+- Each demonstration has a shareable chapter link. Back returns to the room with its controls and scroll position preserved.
+- Demonstrations load on demand. Recordings load only when selected, and captions distinguish software captures, simulations and local measurements.
+
 ## 1.2.0 — Outside the Garage — 2026-12-26
 
 ### Added

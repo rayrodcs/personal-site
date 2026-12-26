@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog · v1.2.0](CHANGELOG.md)
+[Changelog · v1.3.0](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
@@ -12,13 +12,14 @@ I build web apps, cloud services and software that talks to hardware. My portfol
 
 Follow the gold pixel arrows to find places to visit. Watch the parked Skyline for a few seconds and you’ll see its taillights shimmer on the pavement and a puff of exhaust drift past the bumper.
 
-- The upstairs desk opens a three-lane update example at `#work/software-distribution`.
-- The arcade explores scoring, display timing and a touchscreen calibration fix at `#work/physical-scoring`.
+- The upstairs desk opens a three-lane update example at `#work/software-distribution`. Select a monitor for the desktop builder, mixed versions, installation and recovery.
+- The arcade explores scoring, display timing and a touchscreen calibration fix at `#work/physical-scoring`. Select the controller to follow one Royal Twenty-one turn across displays, compare an axe throw and inspect four touchscreen redesigns.
 - Select the RR garage to watch Ray walk to the workbench while the story opens in the sky at `#work/neighborhood`. Choose **Step inside** for the layer inspector at `#work/neighborhood/workshop` or **Back to street** to walk back.
 - The dish opens a rooftop sensor simulation at `#work/satellite-lab`.
-- Select the office laptop for `#work/customer-accounts` or the arcade cabinet for `#work/animation-rendering`.
+- Select the office laptop for `#work/customer-accounts` or the arcade cabinet for `#work/animation-rendering`. Inspect the reel frames for a storage comparison and local browser measurements.
+- The sketchbook in the workshop opens `#work/concept-handoff`. Try a fictional delivery route, revise the rules and save the brief. Suggestions run locally from scripted rules.
 
-The Work index links directly to all six stories. Use Tab and Enter to explore with the keyboard. Escape or Back returns to the previous view. A pause control and reduced-motion mode keep the street and rooms usable as stills.
+The Work index links directly to all seven stories. Append a chapter to share a deeper view, for example `#work/software-distribution?chapter=delivery`. Use Tab and Enter to explore with the keyboard. Escape or Back returns to the previous view. A pause control and reduced-motion mode keep the street and rooms usable as stills.
 
 ## Local Development
 
@@ -72,6 +73,8 @@ React 19 renders the live text, navigation and project links. Canvas 2D draws a 
 - `src/components/skyline.ts` uses a separate body outline for each layout to keep the wheels still. The taillights and exhaust share the street clock and respect pause and reduced motion.
 - `src/data/neighborhood.ts` supplies project text and interactive regions to the street and Work index.
 - `src/components/StoryExamples.tsx` runs local simulations and the workshop inspector. All examples use fictional data.
+- `src/data/chapters.ts` lists the supported chapters per story. The room stays mounted during inspection. Stepping between chapters replaces the current history entry.
+- `src/exhibits` loads on demand. `public/exhibits` holds prepared operator and game captures, a reduced reel sample and two silent clips. Clips load only when requested. Keep original recordings, project sources and private reference documents outside the site.
 - `src/sections/Room.tsx` pairs the story and controls with each scene. `src/components/camera.ts` animates a snapshot of the street on entry and return.
 - `public/rooms` contains room compositions, portrait crops, the frame strip and artwork for the rest of the page.
 - `public/neighborhood` contains the stills, scenery, sprite atlases and timing data. Keep editable masters and private review material outside the checkout.
@@ -89,4 +92,4 @@ The production site is deployed through Vercel at [rayrod.dev](https://rayrod.de
 
 ## Asset Usage
 
-The branding, resume, artwork, and trainer sprite assets in this repository are personal portfolio materials. The source is public for technical review, but those assets are not licensed for reuse or redistribution.
+The branding, résumé, artwork and sprites are personal portfolio materials. The commercial software images and clips are shown with permission and belong to their respective owners. These assets are not licensed for reuse or redistribution.

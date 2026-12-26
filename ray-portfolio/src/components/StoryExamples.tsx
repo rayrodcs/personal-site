@@ -3,9 +3,17 @@ import { FiArrowRight, FiRotateCcw, FiPause, FiPlay } from 'react-icons/fi'
 import { ProjectLink, type Navigation } from './ProjectLink'
 import { layers, mountStreet, type Layer } from './street'
 import { roomImage } from './camera'
-import { destinations, type RoomId } from '../data/neighborhood'
+import { destinations, workshop, type RoomId } from '../data/neighborhood'
 
-type Props = Pick<Navigation, 'open'> & { id: RoomId, still: boolean, away: boolean, onError: () => void }
+type Props = Pick<Navigation, 'open'> & {
+  id: RoomId, still: boolean, away: boolean, onError: () => void, inspect?: () => void
+}
+
+function InspectProp({ position, inspect, label }: Pick<Props, 'inspect'> & { position: string, label: string }) {
+  return <div className={'device-link ' + position}>
+    <button id="prop-inspect" onClick={inspect}><span className="hint">{label}</span></button>
+  </div>
+}
 
 function Plate({ id, onError, children }: Pick<Props, 'id' | 'onError'> & { children: ReactNode }) {
   return <div className="plate">
@@ -71,6 +79,7 @@ export function Office(props: Props) {
           </div>
         })}
       </div>
+      {!web && <InspectProp position="desk" inspect={props.inspect} label="Explore the update manager" />}
       <div className={web ? 'device-link desk' : 'device-link laptop'}>
         <ProjectLink id={web ? 'software-distribution' : 'customer-accounts'} origin="prop" open={props.open}>
           <span className="hint">{web ? 'Release manager' : 'Player scorecards'}</span>
@@ -90,7 +99,7 @@ export function Office(props: Props) {
 }
 
 const experiments = ['Scoring', 'Timing', 'Calibration']
-function ArcadeDemo({ open, id, onError }: Props) {
+function ArcadeDemo({ open, id, onError, inspect }: Props) {
   const [mode, setMode] = useState(0)
   const [hit, setHit] = useState<{ x: number, y: number }>()
   const [fixed, setFixed] = useState(false)
@@ -114,6 +123,7 @@ function ArcadeDemo({ open, id, onError }: Props) {
       </button>
       <span className="touch-display">{mode === 0 ? hit ? score + ' pts' : 'Aim'
         : mode === 1 ? fixed ? 'Ready' : 'Next' : playing ? 'Game' : 'Idle'}</span>
+      <InspectProp position="controller" inspect={inspect} label="Follow a throw" />
       <div className="device-link cabinet">
         <ProjectLink id="animation-rendering" origin="prop" open={open}>
           <span className="hint">Animation playback</span>
@@ -165,6 +175,7 @@ function Playback(props: Props) {
         <ProjectLink id="physical-scoring" origin="prop" open={props.open}><span className="hint">Device integration</span></ProjectLink>
       </div>
       <div className="playback"><span className="ship" style={{backgroundPositionX: frame * 20 + '%'}} /></div>
+      <InspectProp position="cabinet" inspect={props.inspect} label="Inspect the reels" />
     </Plate>
     <div className="demo">
       <h2>Inside the cabinet</h2>
@@ -211,6 +222,26 @@ export function Roof(props: Props) {
 }
 
 export function Workshop(props: Props) {
+  if (props.id === 'concept-handoff') return <>
+    <Plate {...props}>
+      <div className="device-link mini">
+        <ProjectLink id={workshop} origin="prop" open={props.open}>
+          <img src="/neighborhood/desktop-still.webp" alt="" />
+          <span className="hint">Inspect the street</span>
+        </ProjectLink>
+      </div>
+      <InspectProp position="notebook" inspect={props.inspect} label="Open the sketchbook" />
+    </Plate>
+    <div className="demo">
+      <h2>Rooftop courier</h2>
+      <p>Give a robot a delivery route and a battery limit. See what breaks, then revise the rules.
+        This example runs locally with scripted suggestions.</p>
+    </div>
+  </>
+  return <StreetInspector {...props} />
+}
+
+function StreetInspector(props: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const player = useRef<ReturnType<typeof mountStreet> | null>(null)
   const [hidden, setHidden] = useState<Layer[]>([])
@@ -237,6 +268,11 @@ export function Workshop(props: Props) {
           <i key={id} style={{left:x/8.36+'%', top:y/5.22+'%', width:w/8.36+'%', height:h/5.22+'%'}} />)}
         </span>
       </button>
+      {!zoom && <div className="device-link notebook">
+        <ProjectLink id="concept-handoff" origin="prop" open={props.open}>
+          <span className="hint">Idea sketchbook</span>
+        </ProjectLink>
+      </div>}
     </Plate>
     <div className="demo">
       <h2>Inside the canvas</h2>
