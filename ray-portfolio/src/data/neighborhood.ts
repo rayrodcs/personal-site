@@ -81,11 +81,17 @@ export function currentProject(): Route | undefined {
   return projectIds.find(id => projectUrl(id) === location.hash)
 }
 
+// Shared by the camera, glow and street link.
+export const dish = { desktop: [688, 134], phone: [335, 383] } as const
+
 // Include signs and windows in each target, in native V4 coordinates.
 export const destinations = [
   {
     id: 'satellite-lab', place: 'Rooftop dish', light: 'Roof',
-    area: { desktop: [665, 107, 44, 46], phone: [325, 387, 51, 52] },
+    area: {
+      desktop: [dish.desktop[0] - 22, dish.desktop[1] - 23, 44, 46],
+      phone: [dish.phone[0] - 26, dish.phone[1] - 26, 52, 52],
+    },
   },
   {
     id: 'physical-scoring', place: 'Arcade', light: 'Arcade',

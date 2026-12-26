@@ -1,3 +1,4 @@
+import { dish } from '../data/neighborhood'
 import { residents } from './residents'
 
 export const layouts = {
@@ -125,7 +126,7 @@ export function mountStreet(canvas: HTMLCanvasElement, layout: Layout, controls:
         !hidden.includes('Sky'), !hidden.includes('Characters'), light === 'Roof', compact)
     }
     if (light === 'Roof') {
-      const [x, y] = layout === 'phone' ? [349, 411] : [688, 134]
+      const [x, y] = dish[layout]
       const glow = ctx.createRadialGradient(x,y,2,x,y,32)
       glow.addColorStop(0, '#7ed7ff82')
       glow.addColorStop(1, '#4692f000')

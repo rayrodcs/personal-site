@@ -3,6 +3,7 @@
 @import './styles/sections/work.css';
 @import './styles/sections/rooms.css';
 @import './styles/sections/neighborhood.css';
+@import './styles/sections/explore.css';
 
 @font-face {
   font-family: Tomorrow;

@@ -104,7 +104,9 @@ function ArcadeDemo({ open, id, onError }: Props) {
         onClick={event => {
           const box = event.currentTarget.getBoundingClientRect()
           setMode(0)
-          setHit(event.detail ? { x: (event.clientX-box.left)*100/box.width, y: (event.clientY-box.top)*100/box.height } : {x:50,y:50})
+          // The arrow above the rings and keyboard activation both try a center hit.
+          const aimed = event.detail && event.clientY >= box.top
+          setHit(aimed ? { x: (event.clientX-box.left)*100/box.width, y: (event.clientY-box.top)*100/box.height } : {x:50,y:50})
         }}>
         {mode === 0 && hit && <><i style={{ left:hit.x+'%', top:hit.y+'%' }} /><b>{score} pts</b></>}
         {mode === 1 && <b>{fixed ? 'Ready' : 'Waiting'}</b>}

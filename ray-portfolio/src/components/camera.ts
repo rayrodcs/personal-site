@@ -1,10 +1,10 @@
-import { rooms } from '../data/neighborhood'
+import { dish, rooms } from '../data/neighborhood'
 import type { RoomId } from '../data/neighborhood'
 
 const threshold = {
   office: [642, 259, 318, 519],
   arcade: [566, 399, 245, 681],
-  roof: [688, 134, 349, 411],
+  roof: [...dish.desktop, ...dish.phone],
   workshop: [465, 355, 159, 635],
 }
 

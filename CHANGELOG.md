@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — Exploring the Block — 2026-12-26
+
+### Added
+
+- Gold pixel arrows point out the four street destinations and interactive objects inside the rooms. They appear in sequence every 10 seconds and stay still when animation is paused or reduced motion is enabled.
+- Selecting the arrow above the arcade target tries a center hit.
+
+### Fixed
+
+- On phones, the rooftop dish’s tap area, glow and camera zoom now line up with the artwork.
+
 ## 1.0.0 — Living Neighborhood — 2026-12-26
 
 Explore Ray’s engineering work on a New York block after dark. The Work index links directly to all six stories, so visitors can also skip the walk.
