@@ -134,7 +134,9 @@ Keep pixel edges crisp. Hints have slightly softened corners. The pause control 
 - **Office** monitors demonstrate a release and retry across three lanes. The laptop opens the player scorecard example.
 - **Arcade** pairs a playable target with timing and calibration controls. The cabinet opens a six-frame playback example.
 - **Rooftop** pairs the turn slider with a rotating satellite and live sensor values.
-- **Workshop** lets visitors enlarge the monitor, toggle street layers and reveal the link areas.
+- **Workshop** lets visitors enlarge the monitor, toggle street layers and reveal the link areas. The paper sketchbook opens a fictional design exercise.
+- **Engineering stories** lead with a first-person result and a text action that duplicates the room prop. Keep the narrative readable without a demonstration.
+- **Closer views** keep the room behind the equipment. Preserve software proportions and put explanations beside it on desktop and below it on phones. Distinguish development captures, simulations and local measurements. Load media on request and keep the manual controls usable while paused.
 - **Project rows** align discipline, title with summary, and arrow. The whole row opens the story.
 - **Disclosures** rotate a blue plus 45 degrees when open.
 

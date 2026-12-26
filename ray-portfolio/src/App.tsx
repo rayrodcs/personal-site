@@ -9,13 +9,20 @@ import { Room } from './sections/Room'
 import { captureStreet, stopCamera, warmRoom } from './components/camera'
 import { currentProject, projectUrl, workshop } from './data/neighborhood'
 import type { Route, RoomId } from './data/neighborhood'
+import { currentChapter, type Chapter } from './data/chapters'
 
 type Origin = { control: string, scroll: number, hash: string }
-type Visit = { id?: Route, origin?: Origin, restore?: Origin, leaving?: RoomId, animate?: boolean }
+type Visit = {
+  id?: Route, origin?: Origin, restore?: Origin, leaving?: RoomId, animate?: boolean
+  chapter?: Chapter, opener?: Origin
+}
 
 function App() {
-  const [visit, setVisit] = useState<Visit>(() => ({ id: currentProject(), origin: history.state?.origin }))
-  const { id, origin, restore, leaving, animate } = visit
+  const [visit, setVisit] = useState<Visit>(() => {
+    const id = currentProject()
+    return { id, chapter: currentChapter(id), origin: history.state?.origin, opener: history.state?.opener }
+  })
+  const { id, origin, restore, leaving, animate, chapter, opener } = visit
   const room = id === 'neighborhood' ? undefined : id
   const garage = id === 'neighborhood' || id === workshop
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
@@ -39,7 +46,25 @@ function App() {
     setVisit({ id: next, origin: from, animate: !!enter })
   }
 
+  function inspect(page: Chapter, control = 'inspect') {
+    if (!room || page === chapter) return
+    const start = chapter ? opener : { control, scroll: window.scrollY, hash: location.hash }
+    const url = projectUrl(room) + '?chapter=' + page
+    // Back closes the whole inspection, even after paging through several scenes.
+    if (chapter) history.replaceState({ origin, opener: start }, '', url)
+    else history.pushState({ origin, opener: start }, '', url)
+    setVisit({ id, origin, chapter: page, opener: start, animate: motion && !chapter })
+  }
+
   function close() {
+    if (room && chapter) {
+      if (opener) history.back()
+      else {
+        history.replaceState({ origin }, '', projectUrl(room))
+        setVisit({ id, origin })
+      }
+      return
+    }
     if (origin) history.back()
     else {
       const hash = garage ? '#home' : '#work'
@@ -88,15 +113,16 @@ function App() {
     previousMotion.current = motion
     function navigate() {
       const next = currentProject()
-      const back = origin && location.hash === origin.hash ? origin : undefined
+      const back = [opener, origin].find(item => item?.hash === location.hash)
       const from = history.state?.origin
       stopCamera()
       const enter = motion && !room && next && next !== 'neighborhood' && !from?.control.startsWith('index-')
       if (enter && next) captureStreet(next)?.(false)
-      setVisit({ id: next, origin: from, restore: back, leaving: motion ? room : undefined, animate: !!enter })
+      setVisit({ id: next, origin: from, restore: back, leaving: motion ? room : undefined, animate: !!enter,
+        chapter: currentChapter(next), opener: history.state?.opener })
     }
     function keydown(event: KeyboardEvent) {
-      if (id && event.key === 'Escape') close()
+      if (id && event.key === 'Escape' && !document.querySelector('dialog[open]')) close()
     }
     window.addEventListener('popstate', navigate)
     document.addEventListener('keydown', keydown)
@@ -118,7 +144,7 @@ function App() {
         </div>
       </div>
       {room && <Room key={room} id={room} open={open} close={close} still={still || hidden}
-        entering={!!animate && motion} />}
+        chapter={chapter} inspect={inspect} entering={!!animate && motion} />}
       <button type="button" className="pause" onClick={() => setPaused(!still)} aria-label={label} title={label}>
         {still ? <FaPlay /> : <FaPause />}
       </button>

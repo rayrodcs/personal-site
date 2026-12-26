@@ -1,14 +1,14 @@
 // The Work index covers projects beyond the four places on the street.
 export const projects = {
   'software-distribution': {
-    field: 'Cloud infrastructure',
+    field: 'Distributed systems',
     title: 'Updating a venue from one lane',
-    intro: 'I built a release tool that lets each machine choose its own update path. If one loses its connection, the others keep going.',
+    intro: 'I built an online updater that lets one operator update an entire venue, even when the machines start on different versions. We’ve used it at customer locations.',
     paragraphs: [
       'We once changed the text on a button. To get those few words onto a machine in the next building, we had to rebuild the app, copy it to a USB drive and walk it over.',
       'I built an installer that anyone on the team could use without opening a terminal. Then I gave my manager a tool to package just the files that changed.',
       'The next challenge was getting updates to customers online. Each lane in a venue runs its own copy of the app, and the lanes can be several versions apart.',
-      'I made it possible to start an update from one lane. That machine coordinates the others. Each lane checks its own version and picks the smallest compatible download from AWS.',
+      'I made one lane the coordinator. Each machine checks its own version and picks the smallest compatible download from AWS. The operator can see which machines came back running the right version and retry just the ones that need attention.',
     ],
   },
   'customer-accounts': {
@@ -21,9 +21,9 @@ export const projects = {
     ],
   },
   'physical-scoring': {
-    field: 'Device integration',
-    title: 'When two screens disagree',
-    intro: 'I mapped sensor readings to scores and tracked down a timing bug between a touchscreen and a projector.',
+    field: 'Hardware integration',
+    title: 'One throw, three displays',
+    intro: 'I built the game logic for Royal Twenty-one and connected the touchscreen, projector and scoreboard. A single throw has to mean the same thing on all three.',
     paragraphs: [
       'When a dart hits the board, an infrared frame reports a position. I map those coordinates onto the target the player sees. The same reading can land in a different spot on a larger board, so I calibrate the mapping before applying the scoring rules.',
       'The harder bug showed up between throws. Sometimes the touchscreen and projector disagreed about what came next. I added logging to trace the order of the messages, then built a handshake so the software could check that both sides were ready.',
@@ -32,12 +32,23 @@ export const projects = {
   },
   'animation-rendering': {
     field: 'Performance',
-    title: 'Loading only the game you picked',
-    intro: 'I stopped preloading every animation at startup and built a sprite sheet API that three products now share.',
+    title: 'Making room for the next game',
+    intro: 'I changed how three products load animations. For one game, trimming empty space cut the pixel data for three reels from 346.2 to 62.5 MiB.',
     paragraphs: [
       'Before anyone picked a game, we were unpacking GIFs for every game into individual frames and putting them in browser storage. Each new game made startup slower. Eventually we hit the storage limit and the app could freeze or crash.',
       'I proposed loading animations as soon as someone chose a game. I built a demo that packed the frames into PNG sprite sheets. That meant I had to handle the timing myself, so I put frame selection and playback behind a single API.',
-      'We rolled it out across three products. Startup got faster and the storage crashes stopped. The next time I built a game, I could call the animation where I needed it and get back to the rules, scoring and artwork.',
+      'We rolled it out across three products. Startup got faster and the storage crashes stopped. I could reuse the same playback code for the next game.',
+      'I still had to fit the artwork on a Raspberry Pi. In Hit the Jackpot, most of each frame was transparent. I trimmed that space and kept the original drawing coordinates so the reels stayed in exactly the same place.',
+    ],
+  },
+  'concept-handoff': {
+    field: 'AI prototyping',
+    title: 'From an idea to an engineering brief',
+    intro: 'I built an interactive prototype to help a team turn a rough game idea into rules an engineer can test. Our executives approved the concept and development is underway.',
+    paragraphs: [
+      '“What if we made a delivery game?” is enough to start a conversation. I’d want to know how far the courier can go, what counts as a win and what happens when it runs out of power before I start writing code.',
+      'I designed a guided workflow where someone enters an idea, sets constraints, reviews suggestions and exports a brief. I kept the decisions with the person pitching the game.',
+      'I used scripted suggestions to demonstrate the AI interaction to executives. Connecting a model and evaluating its suggestions against the rules are future work. The rooftop courier here is a fictional example I made for this site.',
     ],
   },
   'satellite-lab': {
@@ -61,7 +72,10 @@ export const projects = {
 } as const
 
 export type ProjectId = keyof typeof projects
-export const projectIds = Object.keys(projects) as ProjectId[]
+export const projectIds: ProjectId[] = [
+  'software-distribution', 'physical-scoring', 'animation-rendering', 'customer-accounts',
+  'concept-handoff', 'satellite-lab', 'neighborhood',
+]
 export const workshop = 'neighborhood/workshop'
 export type Route = ProjectId | typeof workshop
 export type RoomId = Exclude<Route, 'neighborhood'>
@@ -71,14 +85,16 @@ export const rooms = {
   'physical-scoring': 'arcade',
   'animation-rendering': 'arcade',
   'satellite-lab': 'roof',
+  'concept-handoff': 'workshop',
   [workshop]: 'workshop',
 } as const
 
 export const projectUrl = (id: Route) => '#work/' + id
 
-export function currentProject(): Route | undefined {
-  if (location.hash === projectUrl(workshop)) return workshop
-  return projectIds.find(id => projectUrl(id) === location.hash)
+export function currentProject(hash = location.hash): Route | undefined {
+  const [path] = hash.split('?')
+  if (path === projectUrl(workshop)) return workshop
+  return projectIds.find(id => projectUrl(id) === path)
 }
 
 // Shared by the camera, glow and street link.

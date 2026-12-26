@@ -1,5 +1,5 @@
 /* Keep each cue attached to the existing control, including on the phone crop. */
-:where(.destination a, .device-link a, .target:empty, .mini:not(.expanded))::before {
+:where(.destination a, .device-link :is(a,button), .target:empty, .mini:not(.expanded))::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -19,14 +19,14 @@
 #street-software-distribution::before { top: 10%; --cue-delay: 2.5s; }
 #street-satellite-lab::before { top: 19%; --cue-delay: 2.9s; }
 .phone #street-physical-scoring::before { top: 34%; }
-.plate :is(.device-link a, .target, .mini)::before { width: clamp(18px, 4cqw, 26px); }
+.plate :is(.device-link :is(a,button), .target, .mini)::before { width: clamp(18px, 4cqw, 26px); }
 .cabinet a::before { --cue-delay: 2s; }
 
 @media (prefers-reduced-motion: no-preference) {
-  main:not(.still) :where(.destination a, .device-link a, .target:empty, .mini:not(.expanded))::before {
+  main:not(.still) :where(.destination a, .device-link :is(a,button), .target:empty, .mini:not(.expanded))::before {
     animation: point-out 10s var(--cue-delay, 1.3s) infinite both;
   }
-  :is(.hero, .installation).away :is(.destination a, .device-link a, .target, .mini)::before {
+  :is(.hero, .installation).away :is(.destination a, .device-link :is(a,button), .target, .mini)::before {
     animation-play-state: paused;
   }
 }
@@ -39,9 +39,9 @@
 
 /* Yield to the existing hover labels, focus outlines and garage story. */
 .view:has(.garage-copy) .destination a::before,
-:is(.destination a, .device-link a, .target, .mini):focus-visible::before {
+:is(.destination a, .device-link :is(a,button), .target, .mini):focus-visible::before {
   content: none;
 }
 @media (hover: hover) {
-  :is(.destination a, .device-link a, .target, .mini):hover::before { background-image: none; }
+  :is(.destination a, .device-link :is(a,button), .target, .mini):hover::before { background-image: none; }
 }
