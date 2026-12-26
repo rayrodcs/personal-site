@@ -1,0 +1,47 @@
+/* Keep each cue attached to the existing control, including on the phone crop. */
+:where(.destination a, .device-link a, .target:empty, .mini:not(.expanded))::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -90%;
+  width: clamp(18px, 1.85cqw, 30px);
+  aspect-ratio: 13 / 9;
+  background: url('../../assets/explore.svg') center / contain no-repeat;
+  opacity: .88;
+}
+
+.destination a::before {
+  top: 5%;
+  --cue-delay: 1.7s;
+}
+#street-physical-scoring::before { left: 21%; top: 39%; --cue-delay: 2.1s; }
+#street-software-distribution::before { top: 10%; --cue-delay: 2.5s; }
+#street-satellite-lab::before { top: 19%; --cue-delay: 2.9s; }
+.phone #street-physical-scoring::before { top: 34%; }
+.plate :is(.device-link a, .target, .mini)::before { width: clamp(18px, 4cqw, 26px); }
+.cabinet a::before { --cue-delay: 2s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.still) :where(.destination a, .device-link a, .target:empty, .mini:not(.expanded))::before {
+    animation: point-out 10s var(--cue-delay, 1.3s) infinite both;
+  }
+  :is(.hero, .installation).away :is(.destination a, .device-link a, .target, .mini)::before {
+    animation-play-state: paused;
+  }
+}
+@keyframes point-out {
+  0%, 27%, 100% { opacity: 0; visibility: hidden; transform: translateY(-4px); }
+  4%, 22% { opacity: 1; visibility: visible; transform: translateY(0); }
+  10%, 18% { transform: translateY(-4px); }
+  14% { transform: translateY(0); }
+}
+
+/* Yield to the existing hover labels, focus outlines and garage story. */
+.view:has(.garage-copy) .destination a::before,
+:is(.destination a, .device-link a, .target, .mini):focus-visible::before {
+  content: none;
+}
+@media (hover: hover) {
+  :is(.destination a, .device-link a, .target, .mini):hover::before { background-image: none; }
+}

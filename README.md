@@ -2,76 +2,53 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
+[Changelog](CHANGELOG.md)
+
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
-A responsive, single-page portfolio built to present my software engineering experience, selected work, technical stack, and contact information. The site combines a restrained graphite interface with custom pixel-art details and focused interaction design.
+I build web apps, cloud services and software that talks to hardware. My portfolio brings that work to a New York block inspired by the things I love.
 
-## Highlights
+## Explore the neighborhood
 
-- Responsive hero with a timed typing and content-reveal sequence
-- Section-aware navigation with desktop and mobile experiences
-- Professional experience and selected project case studies
-- Categorized technology stack and current focus areas
-- Direct contact, profile, and resume links
-- Custom trainer sprite assets and small animated details
-- Open Graph, social sharing, and search crawler metadata
-- Accessible anchor navigation with reduced-motion support
+- The upstairs desk opens a three-lane update example at `#work/software-distribution`.
+- The arcade explores scoring, display timing and a touchscreen calibration fix at `#work/physical-scoring`.
+- The RR garage opens a story in the sky at `#work/neighborhood`. Choose Step inside for the layer inspector at `#work/neighborhood/workshop`.
+- The dish opens a rooftop sensor simulation at `#work/satellite-lab`.
+- Select the office laptop for `#work/customer-accounts` or the arcade cabinet for `#work/animation-rendering`.
 
-## Tech Stack
-
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Icons
-- Section-scoped CSS
-
-## Site Sections
-
-- **Hero**: introduction, primary actions, profile links, and trainer artwork
-- **Status**: current availability, core stack, and areas of focus
-- **About**: professional background, experience, and development interests
-- **Work**: selected client, company, and personal projects
-- **Stack**: tools and technologies organized by engineering layer
-- **Contact**: email, LinkedIn, GitHub, resume, and back-to-top navigation
-
-The portfolio intentionally uses section anchors instead of client-side routing.
-
-## Repository Structure
-
-```text
-personal-site/
-  README.md
-  ray-portfolio/
-    public/
-      sprites/trainer/   Transparent trainer animation frames
-      reference/         Source and reference visual assets
-      *.png, *.svg       Branding and presentation assets
-      *.pdf              Resume
-    src/
-      components/
-        illustrations/   Reusable artwork and visual components
-        layout/          Navbar, sidebar, and shared layout components
-      data/              Profile links, project content, and stack data
-      sections/          Main page sections
-      styles/
-        components/      Component-specific styles
-        sections/        Section-specific styles
-      App.tsx            Page composition
-      index.css          Theme variables, imports, and global styles
-```
+The Work index links directly to all six stories. Use Tab and Enter to explore with the keyboard. Escape or Back returns to the previous view. A pause control and reduced-motion mode keep the street and rooms usable as stills.
 
 ## Local Development
 
-From the repository root:
+Use Node 22.24.0 or a compatible release. Run these commands from the repository root.
 
 ```bash
 cd ray-portfolio
-npm install
+npm ci
 npm run dev
 ```
 
 Vite will print the local development URL in the terminal.
+
+## Listening status and guestbook
+
+The Chat button and Contact section open the same public guestbook. While open, it checks for notes every five seconds. It keeps the newest 50 notes with an optional display name and a 240-character message. The server rejects common English profanity and common links and allows one post per address every 15 seconds. Display names are unverified. Review public posts and remove unwanted entries from storage as needed.
+
+Local development and preview use the ignored `.neighborhood/` directory. Vite serves both APIs. Static hosting of `dist` alone does not run them.
+
+### Connect your Spotify account locally
+
+1. Create a Web API app in the [Spotify developer dashboard](https://developer.spotify.com/dashboard) with the exact redirect URI `http://127.0.0.1:43821/callback`.
+2. Set `SPOTIFY_CLIENT_ID=your_client_id` in `ray-portfolio/.env.local`. No client secret is needed.
+3. From `ray-portfolio`, run `npm run spotify`. Open the printed authorization link, sign in and approve current playback access. Start or restart `npm run dev`.
+
+The helper uses [authorization code with PKCE](https://developer.spotify.com/documentation/web-api/tutorials/code-pkce-flow) and a loopback listener. Only the account owner signs in. The status checks every 15 seconds while the landing page is active. Paused music, local files and podcasts yield an idle state. Reconnect if the [refresh token expires](https://developer.spotify.com/documentation/web-api/tutorials/refreshing-tokens). Keep the token private.
+
+### Hosting configuration
+
+The `api/` handlers run on Vercel with `ray-portfolio` as the project root. Configure a private [Upstash Redis REST](https://upstash.com/docs/redis/features/restapi) database with `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for persistent notes, throttling and Spotify token rotation. The comment list is `ray:guestbook`. Missing storage returns an unavailable guestbook.
+
+For hosted Spotify, provide `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` as server environment variables. Use a separate authorization for hosting. The helper stores its latest refresh token as a JSON string in `.neighborhood/spotify.json`. Set the variable to the value without quotes. Reauthorize locally afterward to avoid sharing a rotating token between environments. Keep credentials out of Git, public files and all `VITE_` variables.
 
 ## Available Scripts
 
@@ -79,6 +56,7 @@ Vite will print the local development URL in the terminal.
 npm run dev      # Start the development server
 npm run build    # Type-check and create a production build
 npm run lint     # Run ESLint
+npm test         # Check guestbook and playback handlers
 npm run preview  # Preview the production build locally
 ```
 
@@ -86,9 +64,15 @@ Run these commands from the `ray-portfolio` directory.
 
 ## Design and Architecture
 
-The visual system uses a neutral graphite foundation, electric blue accents, and restrained yellow highlights. Theme values and shared behavior live in CSS variables and named component classes, while larger sections maintain their own stylesheets.
+React 19 renders the live text, navigation and project links. Canvas 2D draws a native-resolution street every 80 ms while visible. The actor, garage and street lighting have separate playback controls. Both compositions share the same renderer. Each uses its own coordinates for the artwork and the corresponding HTML links.
 
-Content that changes independently from presentation, including project entries, stack categories, and profile URLs, is kept in typed data modules. Page-level React components remain small and focused on composition and interaction.
+- `src/components/street.ts` handles scene loading, timing and compositing.
+- `src/data/neighborhood.ts` supplies project text and interactive regions to the street and Work index.
+- `src/components/StoryExamples.tsx` runs local simulations and the workshop inspector. All examples use fictional data.
+- `src/sections/Room.tsx` pairs the story and controls with each scene. `src/components/camera.ts` animates a snapshot of the street on entry and return.
+- `public/rooms` contains room compositions, portrait crops, the frame strip and artwork for the rest of the page.
+- `public/neighborhood` contains the stills, scenery, sprite atlases and timing data. Keep editable masters and private review material outside the checkout.
+- Vite builds the TypeScript application, Tailwind CSS and section styles. The fonts are served locally.
 
 ## Deployment
 

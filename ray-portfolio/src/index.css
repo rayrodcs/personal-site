@@ -1,206 +1,67 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
-@import './styles/sections/shared.css';
 @import './styles/sections/hero.css';
-@import './styles/sections/status-cards.css';
-@import './styles/sections/about.css';
 @import './styles/sections/work.css';
-@import './styles/sections/stack.css';
-@import './styles/sections/contact.css';
-@import './styles/components/navbar.css';
+@import './styles/sections/rooms.css';
+@import './styles/sections/neighborhood.css';
+@import './styles/sections/explore.css';
 
-@theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-heading: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+@font-face {
+  font-family: Tomorrow;
+  src: url('@fontsource/tomorrow/files/tomorrow-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 :root {
-  --background: #2f3034;
-  --surface: #292a2e;
-  --surfaceLight: #45474d;
-  --text: #f4f4f1;
-  --muted: #c2c5ca;
-  --primaryBlue: #4ab4ff;
-  --deepBlue: #0b6fdb;
-  --accentYellow: #ffd21f;
-  --softYellow: #f6c945;
-  --darkBorder: rgba(0, 0, 0, .24);
-  --borderBlue: rgba(74, 180, 255, 0.24);
-  --cardBorder: rgb(52 52 52 / 62%);
-  --cardBorderSoft: rgb(52 52 52 / 46%);
-  --cardBorderFaint: rgb(52 52 52 / 30%);
-  --shell: rgba(41, 42, 46, 0.74);
-  --navSurface: rgba(50, 51, 55, 0.84);
-  --railSurface: rgba(50, 51, 55, 0.5);
-  --panelSurface: rgba(43, 44, 49, 0.92);
-  --panelSurfaceDeep: rgba(29, 30, 34, 0.88);
-  --panelSurfaceLight: rgba(78, 80, 86, 0.66);
-  --tileSurface: rgba(32, 33, 37, 0.34);
-  --tileSurfaceStrong: rgba(38, 39, 43, 0.64);
-  --neutralGlow: rgba(158, 158, 158, 0.32);
-
-  color: var(--text);
-  background: var(--background);
+  --sky: #00051f;
+  --paper: #fff6e8;
+  --blue: #10adff;
+  --yellow: #ffca3a;
+  --secondary: #bccae6;
+  --line: #253054;
+  --mono: 'JetBrains Mono', monospace;
   color-scheme: dark;
-  font-family: var(--font-sans);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #040a21;
+  font: 100%/1.65 Inter, sans-serif;
+  color: var(--paper);
+  scrollbar-color: #345785 var(--sky);
 }
-
-* {
-  box-sizing: border-box;
+::selection { background: var(--yellow); color: var(--sky); }
+:where(a, button, summary) {
+  cursor: pointer;
+  text-underline-offset: .25em;
 }
-
-html {
-  min-width: 320px;
-  scroll-behavior: smooth;
-  background: var(--background);
+:where(a, button, summary):focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
 }
-
-body {
-  min-width: 320px;
-  min-height: 100svh;
-  margin: 0;
-  background: var(--background);
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-#root {
-  min-height: 100svh;
-}
-
-section[id] {
-  scroll-margin-top: 6.5rem;
-}
-
-.bg-page-grid {
-  background-image:
-    linear-gradient(rgba(190, 196, 204, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 196, 204, 0.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(circle at 50% 18%, black, transparent 68%);
-}
-
-.typing-cursor {
-  display: inline-block;
-  margin-left: 0.15rem;
-  color: var(--primaryBlue);
-  animation: cursor-blink 900ms steps(2, start) infinite;
-}
-
-@keyframes cursor-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-
-  46%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.hero-reveal {
-  opacity: 0;
-  transform: translateY(0.85rem);
-  transition:
-    opacity 520ms ease,
-    transform 520ms ease;
-}
-
-.hero-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-reveal-actions {
-  transition-delay: 110ms;
-}
-
-.scroll-cue {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.5rem;
-  z-index: 20;
-  display: none;
+:where([tabindex="-1"]):focus { outline: none; }
+:where(a, button, summary):hover { color: var(--yellow); }
+svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.action {
+  font-family: var(--mono);
+  font-weight: 800;
+  display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--muted);
-  text-transform: uppercase;
+  gap: .48em;
+  min-height: 44px;
+  color: var(--yellow);
 }
-
-.scroll-cue:hover {
-  color: var(--primaryBlue);
-}
-
-.scroll-cue-line {
-  position: relative;
-  width: 1px;
-  height: 3.5rem;
-  overflow: hidden;
-  background: rgba(154, 166, 178, 0.35);
-}
-
-.scroll-cue-line::after {
-  content: '';
-  position: absolute;
-  top: -45%;
-  left: 0;
-  width: 1px;
-  height: 45%;
-  background: var(--primaryBlue);
-  box-shadow: 0 0 12px rgba(46, 168, 255, 0.85);
-  animation: scroll-cue-drop 1.5s ease-in-out infinite;
-}
-
-@keyframes scroll-cue-drop {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-
-  20%,
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(7rem);
-    opacity: 0;
-  }
-}
-
+.action svg { stroke-width: 3; width: 1.15em; height: 1.15em; }
+.action:hover { color: var(--paper); }
+.action:hover svg { transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) {
-  .typing-cursor {
-    animation: none;
-  }
-
-  .scroll-cue-line::after {
-    animation: none;
-    opacity: 1;
-    transform: translateY(3.5rem);
-  }
-
-  .hero-reveal,
-  .hero-reveal-actions {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .action:hover svg { transform: none; }
 }

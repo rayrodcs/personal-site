@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local neighborhood data and private API settings
+.neighborhood/
+.env
+.env.*
+!.env.example

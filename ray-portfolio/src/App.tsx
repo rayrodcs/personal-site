@@ -1,31 +1,128 @@
-import { Navbar } from './components/layout/Navbar'
-import { Sidebar } from './components/layout/Sidebar'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FaPause, FaPlay } from 'react-icons/fa6'
 import { Hero } from './sections/Hero'
-import { StatusCards } from './sections/StatusCards'
-import { About } from './sections/About'
+import { useMedia } from './components/useMedia'
 import { Work } from './sections/Work'
-import { Stack } from './sections/Stack'
 import { Contact } from './sections/Contact'
+import { About } from './sections/About'
+import { Room } from './sections/Room'
+import { captureStreet, stopCamera, warmRoom } from './components/camera'
+import { currentProject, projectUrl, workshop } from './data/neighborhood'
+import type { Route, RoomId } from './data/neighborhood'
+
+type Origin = { control: string, scroll: number, hash: string }
+type Visit = { id?: Route, origin?: Origin, restore?: Origin, leaving?: RoomId, animate?: boolean }
 
 function App() {
-  return (
-    <div className="min-h-svh overflow-x-clip bg-[var(--background)] text-[var(--text)]">
-      <div className="pointer-events-none fixed inset-0 bg-page-grid opacity-45" />
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_58%_8%,rgba(172,172,172,0.4),transparent_36%),radial-gradient(circle_at_78%_30%,rgba(74,180,255,0.12),transparent_30%),radial-gradient(circle_at_24%_18%,rgba(255,210,31,0.07),transparent_22%)]" />
+  const [visit, setVisit] = useState<Visit>(() => ({ id: currentProject(), origin: history.state?.origin }))
+  const { id, origin, restore, leaving, animate } = visit
+  const room = id === 'neighborhood' ? undefined : id
+  const garage = id === 'neighborhood' || id === workshop
+  const reduced = useMedia('(prefers-reduced-motion: reduce)')
+  const [paused, setPaused] = useState<boolean>()
+  const still = paused ?? reduced
+  const [hidden, setHidden] = useState(document.hidden)
+  const motion = !still && !reduced && !hidden
+  const previousMotion = useRef(motion)
 
-      <div className="relative min-h-svh w-full border-x border-[var(--darkBorder)] bg-[var(--shell)] shadow-[0_0_90px_rgba(142,142,142,0.14)]">
-        <Navbar />
-        <Sidebar />
-        <main>
-          <Hero />
-          <StatusCards />
+  function open(next: Route, control: string) {
+    if (next === id) {
+      window.scrollTo(0, 0)
+      document.getElementById('story-title')?.focus({ preventScroll: true })
+      return
+    }
+    const from = { control, scroll: window.scrollY, hash: location.hash }
+    stopCamera()
+    const enter = motion && !room && next !== 'neighborhood' && !control.startsWith('index-')
+    if (enter) captureStreet(next)?.(false)
+    history.pushState({ origin: from }, '', projectUrl(next))
+    setVisit({ id: next, origin: from, animate: !!enter })
+  }
+
+  function close() {
+    if (origin) history.back()
+    else {
+      const hash = garage ? '#home' : '#work'
+      history.replaceState(null, '', hash)
+      setVisit({})
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (restore) {
+      window.scrollTo(0, restore.scroll)
+      document.getElementById(restore.control)?.focus({ preventScroll: true })
+    } else if (id) {
+      window.scrollTo(0, 0)
+      document.getElementById('story-title')?.focus({ preventScroll: true })
+    } else if (location.hash) {
+      const anchor = document.getElementById(location.hash.slice(1))
+      anchor?.focus({ preventScroll: true })
+      anchor?.scrollIntoView()
+    } else window.scrollTo(0, 0)
+    if (leaving && !room && !restore?.control.startsWith('index-')) captureStreet(leaving)?.(true)
+  }, [visit, restore, leaving, room, id])
+
+  useEffect(() => {
+    const auto = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    const visibility = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', visibility)
+    const visible = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('away', !entry.isIntersecting)
+    })
+    document.querySelectorAll('.hero, #contact').forEach(el => visible.observe(el))
+    const timer = window.setTimeout(() => {
+      if (!currentProject() && !(navigator as Navigator & { connection?: { saveData: boolean } }).connection?.saveData) warmRoom('software-distribution')
+    }, 3000)
+    return () => {
+      visible.disconnect()
+      history.scrollRestoration = auto
+      document.removeEventListener('visibilitychange', visibility)
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!motion && previousMotion.current) stopCamera()
+    previousMotion.current = motion
+    function navigate() {
+      const next = currentProject()
+      const back = origin && location.hash === origin.hash ? origin : undefined
+      const from = history.state?.origin
+      stopCamera()
+      const enter = motion && !room && next && next !== 'neighborhood' && !from?.control.startsWith('index-')
+      if (enter && next) captureStreet(next)?.(false)
+      setVisit({ id: next, origin: from, restore: back, leaving: motion ? room : undefined, animate: !!enter })
+    }
+    function keydown(event: KeyboardEvent) {
+      if (id && event.key === 'Escape') close()
+    }
+    window.addEventListener('popstate', navigate)
+    document.addEventListener('keydown', keydown)
+    return () => {
+      window.removeEventListener('popstate', navigate)
+      document.removeEventListener('keydown', keydown)
+    }
+  })
+
+  const label = (still ? 'Play' : 'Pause') + (room ? ' scene animation' : ' street animation')
+  return (
+    <main className={still || hidden ? 'still' : ''}>
+      <div hidden={!!room}>
+        <Hero garage={garage} still={still} inside={!!room} open={open} close={close} />
+        <div className="content">
+          <Work open={open} />
           <About />
-          <Work />
-          <Stack />
           <Contact />
-        </main>
+        </div>
       </div>
-    </div>
+      {room && <Room key={room} id={room} open={open} close={close} still={still || hidden}
+        entering={!!animate && motion} />}
+      <button type="button" className="pause" onClick={() => setPaused(!still)} aria-label={label} title={label}>
+        {still ? <FaPlay /> : <FaPause />}
+      </button>
+    </main>
   )
 }
 
