@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog · v1.3.0](CHANGELOG.md)
+[Changelog · v1.4.0](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
@@ -10,7 +10,7 @@ I build web apps, cloud services and software that talks to hardware. My portfol
 
 ## Explore the neighborhood
 
-Follow the gold pixel arrows to find places to visit. Watch the parked Skyline for a few seconds and you’ll see its taillights shimmer on the pavement and a puff of exhaust drift past the bumper.
+Follow the gold pixel arrows to find places to visit. The little TV on the roof behind the RR garage shows the neighborhood’s visit count. Watch the parked Skyline for a few seconds and you’ll see its taillights shimmer on the pavement and a puff of exhaust drift past the bumper.
 
 - The upstairs desk opens a three-lane update example at `#work/software-distribution`. Select a monitor for the desktop builder, mixed versions, installation and recovery.
 - The arcade explores scoring, display timing and a touchscreen calibration fix at `#work/physical-scoring`. Select the controller to follow one Royal Twenty-one turn across displays, compare an axe throw and inspect four touchscreen redesigns.
@@ -33,11 +33,17 @@ npm run dev
 
 Vite will print the local development URL in the terminal.
 
+## Rooftop visit counter
+
+The TV counts one visit per browser tab session, including visits that start at a project link. A session flag keeps reloads and room changes from counting again. If the browser blocks session storage, the flag lasts until the page reloads. The total starts when counting is enabled. It measures visits, so the same person can visit more than once.
+
+The page registers an arrival through `POST /api/visits` and reads the total with `GET /api/visits` every minute while the tab is visible. Only the total is stored on the server. Local Vite sessions use `.neighborhood/visits.json`. Hosted visits use the existing Redis connection with separate keys for production (`ray:visits`) and Vercel previews (`ray:visits:preview`).
+
 ## Listening status and guestbook
 
 The Chat button and Contact section open the same public guestbook. While open, it checks for notes every five seconds. It keeps the newest 50 notes with an optional display name and a 240-character message. The server rejects common English profanity and common links and allows one post per address every 15 seconds. Display names are unverified. Review public posts and remove unwanted entries from storage as needed.
 
-Local development and preview use the ignored `.neighborhood/` directory. Vite serves both APIs. Static hosting of `dist` alone does not run them.
+Local development and preview use the ignored `.neighborhood/` directory. Vite serves all three APIs. Static hosting of `dist` alone does not run them.
 
 ### Connect your Spotify account locally
 

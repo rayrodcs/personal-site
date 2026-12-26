@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { VisitTotal } from './visits'
 import { FiArrowRight, FiRotateCcw, FiPause, FiPlay } from 'react-icons/fi'
 import { ProjectLink, type Navigation } from './ProjectLink'
 import { layers, mountStreet, type Layer } from './street'
@@ -242,6 +243,7 @@ export function Workshop(props: Props) {
 }
 
 function StreetInspector(props: Props) {
+  const visits = useContext(VisitTotal)
   const canvas = useRef<HTMLCanvasElement>(null)
   const player = useRef<ReturnType<typeof mountStreet> | null>(null)
   const [hidden, setHidden] = useState<Layer[]>([])
@@ -255,8 +257,8 @@ function StreetInspector(props: Props) {
     return () => player.current?.dispose()
   }, [])
   useLayoutEffect(() => {
-    player.current?.set({ open: false, paused: still, hidden })
-  }, [hidden, still])
+    player.current?.set({ open: false, paused: still, hidden, visits })
+  }, [hidden, still, visits])
   return <>
     <Plate {...props}>
       <button className={'mini' + (zoom ? ' expanded' : '')} aria-pressed={zoom}

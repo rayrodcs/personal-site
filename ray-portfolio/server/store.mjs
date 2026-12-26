@@ -25,6 +25,13 @@ export function localStore(directory) {
   const visitors = new Map()
   const messages = () => read('comments.json', [])
   return {
+    visits(increment) {
+      const count = read('visits.json', 0)
+      if (!Number.isSafeInteger(count) || count < 0) throw Error('Invalid visit count')
+      if (!increment) return count
+      write('visits.json', count + 1)
+      return count + 1
+    },
     messages,
     post(ip, comment) {
       const now = Date.now()
@@ -56,7 +63,13 @@ export function redisStore(env) {
   }
   const initial = env.SPOTIFY_REFRESH_TOKEN
   const tokenKey = 'ray:spotify:' + digest(initial || '')
+  const visitKey = env.VERCEL_ENV === 'preview' ? 'ray:visits:preview' : 'ray:visits'
   return {
+    async visits(increment) {
+      // INCR returns the new total atomically, including concurrent arrivals.
+      const result = await command(increment ? 'INCR' : 'GET', visitKey)
+      return Number(result ?? 0)
+    },
     async messages() {
       const rows = await command('LRANGE', list, 0, limit - 1)
       return rows.map(row => JSON.parse(row))

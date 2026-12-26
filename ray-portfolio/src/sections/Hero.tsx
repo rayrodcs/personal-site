@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { VisitTotal } from '../components/visits'
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 
 import { warmRoom } from '../components/camera'
@@ -16,6 +17,7 @@ function Street({ layout, garage, open, still, inside }: Pick<Navigation, 'open'
   layout: Layout, garage: boolean, still: boolean, inside: boolean
 }) {
   const { width, height } = layouts[layout]
+  const visits = useContext(VisitTotal)
   const compact = useMedia('(max-width:600px) and (orientation:portrait) and (min-aspect-ratio:1/2)')
   const canvas = useRef<HTMLCanvasElement>(null)
   const player = useRef<ReturnType<typeof mountStreet> | null>(null)
@@ -30,8 +32,8 @@ function Street({ layout, garage, open, still, inside }: Pick<Navigation, 'open'
   }, [layout])
 
   useLayoutEffect(() => {
-    player.current?.set({ paused: still, open: garage, light, inside, compact })
-  }, [still, garage, light, inside, compact])
+    player.current?.set({ paused: still, open: garage, light, inside, compact, visits })
+  }, [still, garage, light, inside, compact, visits])
 
   return (
     <>
@@ -39,6 +41,7 @@ function Street({ layout, garage, open, still, inside }: Pick<Navigation, 'open'
         {!stillFailed && <img className="poster" src={'/neighborhood/' + layout + '-still.webp'}
           fetchPriority="high" alt="" onError={() => setStillFailed(true)} />}
         <canvas ref={canvas} width={width} height={height} hidden aria-hidden="true" />
+        {visits !== undefined && <span className="sr-only">{visits.toLocaleString()} site visits</span>}
         {layout === 'desktop' && <Listening active={!inside} />}
         {!(stillFailed && motionFailed) && destinations.map(item => {
           const { id } = item

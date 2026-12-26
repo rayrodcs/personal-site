@@ -28,7 +28,7 @@ async function loadImage(src: string) {
 
 async function loadScene(layout: Layout) {
   const path = '/neighborhood/' + layout
-  const [data, block, atlas, neighbors, cat, skyline] = await Promise.all([
+  const [data, block, atlas, neighbors, cat, skyline, tv] = await Promise.all([
     fetch(path + '.json').then(response => {
       if (!response.ok) throw Error('Scene unavailable')
       return response.json() as Promise<Sheet>
@@ -38,14 +38,39 @@ async function loadScene(layout: Layout) {
     loadImage('/neighborhood/neighbors.png').catch(() => undefined),
     layout === 'desktop' ? loadImage('/neighborhood/cat.png').catch(() => undefined) : undefined,
     loadImage('/neighborhood/skyline-idle.png').catch(() => undefined),
+    loadImage('/neighborhood/rooftop-tv.png').catch(() => undefined),
   ])
-  return { ...data, block, atlas, neighbors, cat, skyline }
+  return { ...data, block, atlas, neighbors, cat, skyline, tv }
 }
 
 export const layers = ['Sky', 'Clouds', 'Buildings', 'Lighting', 'Characters'] as const
 export type Layer = typeof layers[number]
 export type Controls = {
   open: boolean, paused: boolean, light?: string, hidden?: Layer[], inside?: boolean, compact?: boolean
+  visits?: number
+}
+
+// The cabinet and the digits share one sheet. The two roofs have different slopes.
+function television(ctx: CanvasRenderingContext2D, sprite: HTMLImageElement, layout: Layout, visits?: number) {
+  const [x, y] = layout === 'desktop' ? [398, 201] : [119, 438]
+  ctx.drawImage(sprite, 0, 0, 80, 52, x, y, 80, 52)
+  if (visits === undefined) {
+    ctx.fillStyle = '#63859e'
+    for (let i = 0; i < 3; i++) ctx.fillRect(x + 23 + i * 8, y + 35, 5, 2)
+    return
+  }
+  const digits = String(visits)
+  const readout = digits.padStart(6, '0')
+  const columns = Math.min(readout.length, 8)
+  const step = Math.floor(50 / columns)
+  const left = x + 34 - Math.floor(columns * step / 2)
+  const height = readout.length > columns ? 6 : 12
+  for (let i = 0; i < readout.length; i++) {
+    ctx.globalAlpha = i < readout.length - digits.length ? .37 : 1
+    ctx.drawImage(sprite, Number(readout[i]) * 8, 52, 7, 12,
+      left + (i % columns) * step, y + 30 + Math.floor(i / columns) * height, step - 1, height)
+  }
+  ctx.globalAlpha = 1
 }
 
 function layerFor(track: Track): Layer {
@@ -81,10 +106,10 @@ export function mountStreet(canvas: HTMLCanvasElement, layout: Layout, controls:
 
   function paint() {
     if (!ctx || !scene) return
-    const { open, paused, light, hidden = [], compact = false } = controls
+    const { open, paused, light, hidden = [], compact = false, visits } = controls
     const { atlas } = scene
     const visit = progress ? visitFrame(progress, open) : rest ? 200 - rest : idle
-    const signature = [visit, tick, light, paused, compact, ...hidden].join('/')
+    const signature = [visit, tick, light, paused, compact, visits, ...hidden].join('/')
     if (signature === previous) return
     previous = signature
     ctx.imageSmoothingEnabled = false
@@ -125,6 +150,9 @@ export function mountStreet(canvas: HTMLCanvasElement, layout: Layout, controls:
     ctx.globalAlpha = 1
     if (scene.skyline && !hidden.includes('Buildings')) {
       idleSkyline(ctx, layout, scene.block, scene.skyline, tick, !hidden.includes('Lighting'))
+    }
+    if (scene.tv && !hidden.includes('Buildings')) {
+      television(ctx, scene.tv, layout, visits)
     }
     if (scene.neighbors) {
       residents(ctx, scene.neighbors, scene.cat, tick, open || progress > 0,

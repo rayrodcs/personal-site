@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { loadVisits, VisitTotal } from './visits'
 import { FaSpotify } from 'react-icons/fa6'
 import { FiMessageSquare, FiSend, FiX } from 'react-icons/fi'
 
@@ -8,7 +9,7 @@ type Note = { id: string, name: string, text: string, time: number }
 const when = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 
 // Fetch immediately on return, never overlap slow requests or poll a hidden tab.
-function useFeed<T>(path: string, interval: number, enabled: boolean, revision = 0) {
+function useFeed<T>(source: string | (() => Promise<T>), interval: number, enabled: boolean, revision = 0) {
   const [value, setValue] = useState<T>()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -25,9 +26,13 @@ function useFeed<T>(path: string, interval: number, enabled: boolean, revision =
       const controller = new AbortController()
       request = controller
       try {
-        const response = await fetch(path, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]) })
-        if (!response.ok) throw Error()
-        const data = await response.json()
+        let data: T
+        if (typeof source === 'function') data = await source()
+        else {
+          const response = await fetch(source, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]) })
+          if (!response.ok) throw Error()
+          data = await response.json()
+        }
         if (!controller.signal.aborted) {
           setValue(data)
           setFailed(false)
@@ -44,8 +49,13 @@ function useFeed<T>(path: string, interval: number, enabled: boolean, revision =
       stop()
       document.removeEventListener('visibilitychange', poll)
     }
-  }, [path, interval, enabled, revision])
+  }, [source, interval, enabled, revision])
   return { value, failed }
+}
+
+export function VisitProvider({ children }: { children: ReactNode }) {
+  const { value } = useFeed(loadVisits, 60000, true)
+  return <VisitTotal value={value}>{children}</VisitTotal>
 }
 
 export function Listening({ active }: { active: boolean }) {

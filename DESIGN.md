@@ -128,6 +128,7 @@ Keep pixel edges crisp. Hints have slightly softened corners. The pause control 
 - **Actions** pair bold mono text with an arrow. On hover the text turns cream and the arrow moves 2px right unless motion is reduced.
 - **Listening status** sits beside Ray on desktop and beside Chat on phones. Four small bars animate only during playback and respect the motion controls. Show the current track and artist, or a quiet Spotify state without history.
 - **Chat** opens a public guestbook over the street with a waterfront header. Keep the same option in Contact.
+- **Rooftop TV** rests on the building behind the garage. Blue pixel lettering and amber digits show the shared visit count. Keep it clear of the bridge lights and the garage link in both compositions.
 - **Street links** reveal a hint on hover or keyboard focus. Use a 3px yellow focus outline with a 4px offset.
 - **Entrance** types the role once at 35ms per character. Keep the neighbors and satellite secondary to Ray. The garage story replaces the introduction while Ray walks over. Step inside opens the workshop.
 - **Playback** uses 80ms street frames. A camera push connects street entrances to rooms. Index links skip the push. Reduced motion starts still and skips typing and camera movement. Manual controls remain usable.

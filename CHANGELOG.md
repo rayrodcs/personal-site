@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 — Rooftop TV — 2026-12-26
+
+### Added
+
+- A pixel-art TV on the roof behind the RR garage shows the neighborhood’s visit count on desktop and mobile. The same TV appears on the workshop monitor.
+- The counter registers one visit per browser tab session and refreshes every minute while the tab is visible. Reloading the page or exploring rooms keeps the same visit.
+- The server stores only the total. Local development, Vercel previews and production keep separate counts.
+
 ## 1.3.0 — Behind the Screens — 2026-12-26
 
 ### Added
