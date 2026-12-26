@@ -1,98 +1,130 @@
-import { profileLinks } from '../data/profileLinks'
-import { useEffect, useState } from 'react'
-import { FiDownload } from 'react-icons/fi'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi'
 
-const subtitleText = 'a Software Developer based in New York.'
-const prefersReducedMotion =
-  typeof window !== 'undefined'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
-  
-export function Hero() {
-  const [typedSubtitle, setTypedSubtitle] = useState(
-    prefersReducedMotion ? subtitleText : '',
-  )
-  const [introComplete, setIntroComplete] = useState(prefersReducedMotion)
+import { warmRoom } from '../components/camera'
+import { Guestbook, Listening } from '../components/Neighborhood'
+import { Navbar } from '../components/layout/Navbar'
+import { ProjectLink } from '../components/ProjectLink'
+import type { Navigation } from '../components/ProjectLink'
+import { mountStreet, layouts } from '../components/street'
+import type { Layout } from '../components/street'
+import { destinations, projects, workshop } from '../data/neighborhood'
 
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return
-    }
+import { useMedia } from '../components/useMedia'
 
-    let index = 0
+function Street({ layout, garage, open, still, inside }: Pick<Navigation, 'open'> & {
+  layout: Layout, garage: boolean, still: boolean, inside: boolean
+}) {
+  const { width, height } = layouts[layout]
+  const compact = useMedia('(max-width:600px) and (orientation:portrait) and (min-aspect-ratio:1/2)')
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const player = useRef<ReturnType<typeof mountStreet> | null>(null)
+  const [stillFailed, setStillFailed] = useState(false)
+  const [motionFailed, setMotionFailed] = useState(false)
+  const [light, setLight] = useState<string>()
 
-    const interval = window.setInterval(() => {
-      setTypedSubtitle(subtitleText.slice(0, index + 1))
-      index += 1
+  useLayoutEffect(() => {
+    player.current = mountStreet(canvas.current!, layout, { paused: true, open: false },
+      () => setMotionFailed(true))
+    return () => player.current?.dispose()
+  }, [layout])
 
-      if (index >= subtitleText.length) {
-        window.clearInterval(interval)
-        window.setTimeout(() => setIntroComplete(true), 160)
-      }
-    }, 35)
-
-    return () => window.clearInterval(interval)
-  }, [])
+  useLayoutEffect(() => {
+    player.current?.set({ paused: still, open: garage, light, inside, compact })
+  }, [still, garage, light, inside, compact])
 
   return (
-    <section id="home" className="hero-section">
-      <div className="hero-copy">
-
-        <h1 className="hero-title">
-          <span className="block drop-shadow-[0_4px_0_rgba(255,255,255,0.12)]">
-            RAY
-          </span>
-          <span className="block text-[var(--primaryBlue)] drop-shadow-[0_0_28px_rgba(46,168,255,0.28)]">
-            RODRIGUEZ
-          </span>
-        </h1>
-
-        <p className="hero-subtitle">
-          {typedSubtitle}
-          <span className="typing-cursor">|</span>
-        </p>
-
-        <p className={`hero-description hero-reveal ${introComplete ? 'is-visible' : ''}`}>
-          I build full-stack systems and apps that solve real-world
-          problems. I also build interactive entertainment projects that are fun to play.
-        </p>
-
-        <div className={`hero-actions hero-reveal hero-reveal-actions ${introComplete ? 'is-visible' : ''}`}>
-          <a
-            href="#work"
-            className="inline-flex items-center justify-center rounded-md border border-[var(--primaryBlue)] bg-[var(--primaryBlue)] px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.08em] text-[var(--background)] shadow-[0_0_28px_rgba(46,168,255,0.25)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#58b9ff]"
-          >
-            View My Work <span className="ml-3">-&gt;</span>
-          </a>
-          <a
-            href={profileLinks.resume}
-            download
-            className="inline-flex items-center justify-center rounded-md border border-gray bg-[rgba(143, 167, 207, 0.64)] px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.08em] text-[var(--text)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--primaryBlue)] hover:text-[var(--primaryBlue)]"
-          >
-            Download Resume <FiDownload className="ml-3 h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+    <>
+      <div className="stage" style={{ aspectRatio: width / height }}>
+        {!stillFailed && <img className="poster" src={'/neighborhood/' + layout + '-still.webp'}
+          fetchPriority="high" alt="" onError={() => setStillFailed(true)} />}
+        <canvas ref={canvas} width={width} height={height} hidden aria-hidden="true" />
+        {layout === 'desktop' && <Listening active={!inside} />}
+        {!(stillFailed && motionFailed) && destinations.map(item => {
+          const { id } = item
+          const [x, y, w, h] = item.area[layout]
+          const highlight = () => {
+            setLight(item.light)
+            warmRoom(id === 'neighborhood' ? workshop : id)
+          }
+          return (
+            <div className="destination" key={id}
+              style={{ left: x/width*100+'%', top: y/height*100+'%',
+                width: w/width*100+'%', height: h/height*100+'%' }}
+              onMouseEnter={highlight} onMouseLeave={() => setLight(undefined)}
+              onFocus={highlight} onBlur={() => setLight(undefined)}>
+              <ProjectLink id={id} origin="street" open={open}>
+                <span className="hint">{item.place} · {projects[id].title}</span>
+              </ProjectLink>
+            </div>
+          )
+        })}
       </div>
+    </>
+  )
+}
 
-      <div className="hero-avatar-placement">
-        <div
-          className={`hero-avatar hero-reveal ${introComplete ? 'is-visible' : ''}`}
-        >
-          <img
-            src="/sprites/trainer/running-right.png"
-            alt="Pixel art avatar of Ray running"
-            className="hero-avatar-image"
-          />
+const role = 'Full-stack engineer in New York.'
+
+function Introduction({ skip }: { skip: boolean }) {
+  const [count, setCount] = useState(skip ? role.length : 0)
+  const complete = skip || count >= role.length
+  useEffect(() => {
+    if (complete) return
+    const timer = window.setInterval(() => setCount(n => n + 1), 35)
+    return () => window.clearInterval(timer)
+  }, [complete])
+  return (
+    <div className={complete ? 'intro ready' : 'intro'}>
+      <p>
+        <span className="sr-only">{role} </span>
+        <span aria-hidden="true" className="typed">
+          {role.slice(0, skip ? role.length : count)}<i className="cursor" />
+          <span style={{visibility:'hidden'}}>{role.slice(skip ? role.length : count)}</span>
+        </span><br />
+        <span className="reveal">I build web apps, cloud services and software that talks to hardware.</span>
+      </p>
+      <a className="action reveal" href="#work">Explore my work <FiArrowRight aria-hidden /></a>
+    </div>
+  )
+}
+
+export function Hero({ garage, open, close, still, inside }: Navigation & {
+  garage: boolean, still: boolean, inside: boolean
+}) {
+  const phone = useMedia('(max-width: 600px) and (orientation: portrait)')
+  const layout = phone ? 'phone' : 'desktop'
+  const [skip, setSkip] = useState(() => still || Boolean(location.hash))
+  useEffect(() => {
+    if (!skip && (still || inside || garage)) {
+      const timer = window.setTimeout(() => setSkip(true), 0)
+      return () => window.clearTimeout(timer)
+    }
+  }, [skip, still, garage, inside])
+  return (
+    <section id="home" className={'hero ' + layout} tabIndex={-1} aria-label="Ray Rodriguez">
+      <div className="view">
+        <Navbar />
+        {phone && <Listening active={!inside} />}
+        <div className="sky">
+          <h1 className={garage ? 'sr-only' : 'name'}>Ray <span>Rodriguez</span></h1>
+          <div hidden={garage}><Introduction skip={skip || still || inside || garage} /></div>
+          {garage && !inside && (
+            <article className="garage-copy">
+              <h2 tabIndex={-1} id="story-title">{projects.neighborhood.title}</h2>
+              <p>{projects.neighborhood.paragraphs[0]}</p>
+              <div className="garage-actions">
+                <ProjectLink id={workshop} origin="garage" open={open}>
+                  Step inside <FiArrowRight aria-hidden />
+                </ProjectLink>
+                <button className="action" onClick={close}><FiArrowLeft aria-hidden /> Back to street</button>
+              </div>
+            </article>
+          )}
         </div>
+        <Guestbook />
+        <Street still={still} inside={inside} key={layout} layout={layout} garage={garage} open={open} />
       </div>
-
-      <a
-        href="#status-cards"
-        className={`scroll-cue hero-reveal ${introComplete ? 'is-visible' : ''}`}
-      >
-        <span>MORE BELOW</span>
-        <span className="scroll-cue-line" aria-hidden="true" />
-      </a>
     </section>
   )
 }

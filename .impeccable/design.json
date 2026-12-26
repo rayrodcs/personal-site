@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T06:04:40Z",
+  "title": "Design System: Ray Rodriguez",
+  "extensions": {
+    "colorMeta": {
+      "sky": {
+        "role": "neutral",
+        "displayName": "Midnight indigo",
+        "tonalRamp": [
+          "oklch(15% 0.0150 261.8)",
+          "oklch(26% 0.0288 261.8)",
+          "oklch(38% 0.0479 261.8)",
+          "oklch(49% 0.0599 261.8)",
+          "oklch(61% 0.0599 261.8)",
+          "oklch(72% 0.0497 261.8)",
+          "oklch(84% 0.0329 261.8)",
+          "oklch(95% 0.0120 261.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm cream",
+        "tonalRamp": [
+          "oklch(15% 0.0052 79.1)",
+          "oklch(26% 0.0100 79.1)",
+          "oklch(38% 0.0167 79.1)",
+          "oklch(49% 0.0208 79.1)",
+          "oklch(61% 0.0208 79.1)",
+          "oklch(72% 0.0173 79.1)",
+          "oklch(84% 0.0115 79.1)",
+          "oklch(95% 0.0042 79.1)"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Electric blue",
+        "tonalRamp": [
+          "oklch(15% 0.0411 241.1)",
+          "oklch(26% 0.0789 241.1)",
+          "oklch(38% 0.1314 241.1)",
+          "oklch(49% 0.1643 241.1)",
+          "oklch(61% 0.1643 241.1)",
+          "oklch(72% 0.1364 241.1)",
+          "oklch(84% 0.0904 241.1)",
+          "oklch(95% 0.0329 241.1)"
+        ]
+      },
+      "yellow": {
+        "role": "primary",
+        "displayName": "Marquee yellow",
+        "tonalRamp": [
+          "oklch(15% 0.0401 87.1)",
+          "oklch(26% 0.0771 87.1)",
+          "oklch(38% 0.1285 87.1)",
+          "oklch(49% 0.1606 87.1)",
+          "oklch(61% 0.1606 87.1)",
+          "oklch(72% 0.1333 87.1)",
+          "oklch(84% 0.0883 87.1)",
+          "oklch(95% 0.0321 87.1)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Pale blue grey",
+        "tonalRamp": [
+          "oklch(15% 0.0105 264.3)",
+          "oklch(26% 0.0202 264.3)",
+          "oklch(38% 0.0337 264.3)",
+          "oklch(49% 0.0421 264.3)",
+          "oklch(61% 0.0421 264.3)",
+          "oklch(72% 0.0350 264.3)",
+          "oklch(84% 0.0232 264.3)",
+          "oklch(95% 0.0084 264.3)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Slate indigo",
+        "tonalRamp": [
+          "oklch(15% 0.0165 269.5)",
+          "oklch(26% 0.0317 269.5)",
+          "oklch(38% 0.0529 269.5)",
+          "oklch(49% 0.0661 269.5)",
+          "oklch(61% 0.0661 269.5)",
+          "oklch(72% 0.0549 269.5)",
+          "oklch(84% 0.0364 269.5)",
+          "oklch(95% 0.0132 269.5)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Deep navy",
+        "tonalRamp": [
+          "oklch(15% 0.0125 266.7)",
+          "oklch(26% 0.0240 266.7)",
+          "oklch(38% 0.0399 266.7)",
+          "oklch(49% 0.0499 266.7)",
+          "oklch(61% 0.0499 266.7)",
+          "oklch(72% 0.0414 266.7)",
+          "oklch(84% 0.0274 266.7)",
+          "oklch(95% 0.0100 266.7)"
+        ]
+      },
+      "field": {
+        "role": "secondary",
+        "displayName": "Sky blue",
+        "tonalRamp": [
+          "oklch(15% 0.0303 233.8)",
+          "oklch(26% 0.0581 233.8)",
+          "oklch(38% 0.0968 233.8)",
+          "oklch(49% 0.1210 233.8)",
+          "oklch(61% 0.1210 233.8)",
+          "oklch(72% 0.1005 233.8)",
+          "oklch(84% 0.0666 233.8)",
+          "oklch(95% 0.0242 233.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Name",
+        "purpose": "Two lines in the sky."
+      },
+      "label": {
+        "displayName": "Discipline and tools",
+        "purpose": "Location names and technologies."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Sky text",
+        "value": "0 2px 5px #00051f",
+        "purpose": "Keep the introduction legible over the sky."
+      },
+      {
+        "name": "Street focus",
+        "value": "0 0 0 5px var(--sky)",
+        "purpose": "Separate the focus outline from the artwork."
+      }
+    ],
+    "motion": [
+      {
+        "name": "Sprite frame",
+        "value": "80ms",
+        "purpose": "Step through the street animation while visible and playing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "Portrait street (portrait only)",
+        "value": "600px"
+      },
+      {
+        "name": "Stacked index",
+        "value": "720px"
+      },
+      {
+        "name": "Compact desktop",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Navigation links",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Text links alongside the RR mark.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#work\">Work</a><a href=\"#about\">About</a><a href=\"/ray-rodriguez-resume.pdf\" target=\"_blank\" rel=\"noreferrer\">Résumé</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:3.1vw;font:700 clamp(.95rem,1.6vw,1.5rem)/1.2 var(--mono,'JetBrains Mono',monospace)}.ds-nav a{display:flex;align-items:center;min-height:44px;color:var(--paper,#fff6e8);text-decoration:none}.ds-nav a:hover{color:var(--yellow,#ffca3a)}@media(max-width:600px) and (orientation:portrait){.ds-nav{font-size:clamp(.8rem,3.55vw,1.15rem);gap:3.3vw}}.ds-nav a:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}"
+    },
+    {
+      "name": "Explore",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Jump to the work index.",
+      "html": "<a class=\"ds-action\" href=\"#work\">Explore my work <svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12H19M12 5L19 12L12 19\"/></svg></a>",
+      "css": ".ds-action{display:inline-flex;align-items:center;gap:.48em;min-height:44px;font:800 1.08em/1.38 var(--mono,'JetBrains Mono',monospace);color:var(--yellow,#ffca3a);text-decoration:none;border:0;background:none;padding:0;cursor:pointer}.ds-action svg{stroke-width:3;width:1.15em;height:1.15em}.ds-action:hover{color:var(--paper,#fff6e8)}@media(prefers-reduced-motion:no-preference){.ds-action:hover svg{transform:translateX(2px)}}.ds-action:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}"
+    },
+    {
+      "name": "Back",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Return from the garage.",
+      "html": "<button class=\"ds-action\" type=\"button\"><svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 12H5M12 19L5 12L12 5\"/></svg> Back to the street</button>",
+      "css": ".ds-action{display:inline-flex;align-items:center;gap:.48em;min-height:44px;font:800 1.08em/1.38 var(--mono,'JetBrains Mono',monospace);color:var(--yellow,#ffca3a);text-decoration:none;border:0;background:none;padding:0;cursor:pointer}.ds-action svg{stroke-width:3;width:1.15em;height:1.15em}.ds-action:hover{color:var(--paper,#fff6e8)}@media(prefers-reduced-motion:no-preference){.ds-action:hover svg{transform:translateX(2px)}}.ds-action:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}"
+    },
+    {
+      "name": "Pause",
+      "kind": "button",
+      "refersTo": "pause",
+      "description": "Pause street animation.",
+      "html": "<button type=\"button\" class=\"ds-pause\" aria-label=\"Pause street animation\"><svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"0 0 320 512\"><path d=\"M48 64C21.5 64 0 85.5 0 112L0 400c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48L48 64zm192 0c-26.5 0-48 21.5-48 48l0 288c0 26.5 21.5 48 48 48l32 0c26.5 0 48-21.5 48-48l0-288c0-26.5-21.5-48-48-48l-32 0z\"/></svg></button>",
+      "css": ".ds-pause{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:14px;color:#f2f5ff;background:#000620c9;border:1px solid #829ad680;cursor:pointer}.ds-pause:hover{color:var(--yellow,#ffca3a);border-color:currentColor}.ds-pause:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}"
+    },
+    {
+      "name": "Project row",
+      "kind": "custom",
+      "refersTo": "project-row",
+      "description": "Open a story from the index.",
+      "html": "<a class=\"ds-project-row\" href=\"#work/neighborhood\"><span>Creative coding</span><div><h3>Building this neighborhood</h3><p>I brought a New York street to life with React, Canvas and separate animation layers for the lights, clouds and characters.</p></div><svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17L17 7M7 7H17V17\"/></svg></a>",
+      "css": ".ds-project-row{display:grid;grid-template-columns:23% 1fr auto;align-items:baseline;gap:1.5rem;padding-block:1.8rem;border-block:1px solid var(--line,#253054);text-decoration:none;font:1rem/1.65 Inter,sans-serif;color:var(--paper,#fff6e8)}.ds-project-row:hover{color:var(--yellow,#ffca3a)}.ds-project-row span{font:600 .94rem/1.6 var(--mono,'JetBrains Mono',monospace);color:#64caff}.ds-project-row h3{font:700 clamp(1.35rem,2.65vw,2rem)/1.25 Inter,sans-serif;letter-spacing:-.027em;margin:0}.ds-project-row p{margin:.5rem 0 0;color:var(--secondary,#bccae6)}.ds-project-row svg{color:var(--yellow,#ffca3a);font-size:1.65rem;align-self:center}@media(max-width:720px){.ds-project-row{grid-template-columns:1fr auto;gap:.5rem}.ds-project-row div{display:contents}.ds-project-row span{grid-area:2/1/3/-1}.ds-project-row p{grid-area:3/1/4/-1;margin:0}}.ds-project-row:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}"
+    },
+    {
+      "name": "Project disclosure",
+      "kind": "custom",
+      "refersTo": "disclosure",
+      "description": "Expand a supporting project.",
+      "html": "<details class=\"ds-disclosure\"><summary><svg width=\"1em\" height=\"1em\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5V19M5 12H19\"/></svg>Client Operations Platform</summary><p>A private web platform for streamlining client workflows, surfacing operational data, and turning repeated manual processes into reusable product features.</p></details>",
+      "css": ".ds-disclosure{padding:.75rem 0;font:1rem/1.65 Inter,sans-serif;color:var(--paper,#fff6e8)}.ds-disclosure summary{display:flex;align-items:center;gap:.55em;min-height:2.75rem;font-size:1.2rem;font-weight:600;cursor:pointer}.ds-disclosure summary:hover{color:var(--yellow,#ffca3a)}.ds-disclosure summary:focus-visible{outline:3px solid var(--yellow,#ffca3a);outline-offset:4px}.ds-disclosure svg{color:var(--blue,#10adff);flex-shrink:0}.ds-disclosure[open] svg{transform:rotate(45deg)}.ds-disclosure p{margin:0;padding-top:.5rem;color:var(--secondary,#bccae6);max-width:66ch}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ray’s New York block",
+    "overview": "Ray’s red cap and blue coupe stand out against an indigo skyline. Warm light from the arcade meets the cool blue of the RR garage shutter.\n\nThe street carries the detail. Crisp live type sits over the open sky, and the ruled project index groups work by engineering discipline.",
+    "keyCharacteristics": [
+      "Sharp pixel edges and discrete sprite frames",
+      "Cream and blue display type",
+      "Yellow links with directional arrows"
+    ],
+    "rules": [
+      {
+        "name": "Project labels",
+        "body": "Use place names in street hints and engineering disciplines in the index. Keep project titles consistent between them.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the RR mark and original lighting masks with the street.",
+      "Do keep every project reachable through text links."
+    ],
+    "donts": [
+      "Don't smooth the sprites or stretch the artwork out of proportion.",
+      "Don't make readers wait for Ray’s walk to finish."
+    ]
+  }
+}
