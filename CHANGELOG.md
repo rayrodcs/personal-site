@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 — Outside the Garage — 2026-12-26
+
+### Added
+
+- The Skyline idles on desktop and mobile. The body vibrates slightly while the wheels stay planted, the taillights reflect on the pavement, and occasional wisps of exhaust drift from both pairs of pipes.
+
+### Fixed
+
+- On phones, Ray now walks around the Skyline to the RR garage and turns toward the workbench. He previously stopped beside the arcade. His shadow follows the corrected route in both directions.
+
 ## 1.1.0 — Exploring the Block — 2026-12-26
 
 ### Added
