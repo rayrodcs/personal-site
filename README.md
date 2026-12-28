@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog · v1.4.2](CHANGELOG.md)
+[Changelog · v1.4.3](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
@@ -35,11 +35,13 @@ Vite will print the local development URL in the terminal.
 
 ## Rooftop TV and privacy
 
-The TV carries over the previous lifetime total, which counted once per tab. It now counts requests for the main HTML document, including refreshes and arrivals at direct project links. Room changes and the TV’s once-a-minute refresh do not add visits. The public endpoint `GET /api/visits` only reads the lifetime total. A background increment may appear on the next refresh.
+The TV counts fresh arrivals, including direct project links. On the first visible read, the app checks the browser’s [navigation type](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming/type). A new top-level navigation from outside the site or without a referrer uses `POST /api/visits` with a fixed header and no body. The browser keeps the navigation type and referrer to itself. Reloads, history traversal, the return link from Privacy, embedded pages and unknown navigation types use a read-only `GET`. All later polls use `GET`, even if the first request failed.
 
-[Vercel Routing Middleware](https://vercel.com/docs/routing-middleware) and the local Vite servers count a short list of existing requests. No analytics script, browser storage or visitor identifier is needed. A daily counter in New York time records page loads, résumé PDF requests, three demonstration images (Update Manager builder, Royal Twenty-one opening projector image, reel sheet) and two recordings (Arrowz carousel and card selection). Each day expires after 90 days. No past days are reconstructed from the lifetime total.
+Opening the site again can add another visit. The lifetime total includes earlier counts from when the TV counted tabs and later page loads. There’s no visitor history to deduplicate those totals.
 
-Only GETs qualify. The counter skips recognized prefetches, room artwork, background polls and ranges that start after byte zero. Browser caching can suppress requests. Retries, bots and repeated initial ranges can add extra counts. These numbers cannot establish unique visitors, project views, completed downloads, playback duration, contact attempts or individual activity.
+[Vercel Routing Middleware](https://vercel.com/docs/routing-middleware) and the local Vite servers separately count a short list of existing requests. Neither counter uses browser storage or visitor identifiers. A daily counter in New York time records page loads (including refreshes), résumé PDF requests, three demonstration images (Update Manager builder, Royal Twenty-one opening projector image, reel sheet) and two recordings (Arrowz carousel and card selection). Each day expires after 90 days. No past days are reconstructed from the lifetime total.
+
+Only GETs qualify for the daily totals. The counter skips recognized prefetches, room artwork, background polls and ranges that start after byte zero. Browser caching can suppress requests. Retries, bots and repeated initial ranges can add extra counts. These numbers cannot establish unique visitors, project views, completed downloads, playback duration, contact attempts or individual activity.
 
 The [privacy page](ray-portfolio/privacy.html) is a standalone document linked from Contact and the guestbook. Vercel handles operational logging separately. Before releasing, confirm the actual logging, retention, backups and access settings with the hosting providers and check the notice against them.
 
