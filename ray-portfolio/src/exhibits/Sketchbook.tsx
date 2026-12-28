@@ -20,7 +20,7 @@ export function Sketchbook() {
     remember(undefined)
     set(route)
   }
-  return <Scene title={review ? 'A testable handoff' : 'Can it get home?'} label="Fictional exercise · scripted suggestions"
+  return <Scene title={review ? 'What counts as a win?' : 'Can it get home?'} label="Fictional exercise · scripted suggestions"
     display={<div className="folio">
       <div className="drawing">
         <span>RR / Rooftop courier</span>
@@ -45,8 +45,9 @@ export function Sketchbook() {
       {review && <><h3>Acceptance test</h3><p>{check}</p></>}
     </div>}>
     {review ? <>
-      <p>The rule now has two cases an engineer can test. The boundary matters.
-        Finishing the last hop with no charge left still counts as a win.</p>
+      <p>I’d count it as a win if the robot makes it back on its last bit of
+        charge. The test in the brief checks that case and what happens with
+        one unit less.</p>
       <a className="action" download="rooftop-courier.txt"
         href={'data:text/plain;charset=utf-8,' + encodeURIComponent(exportText)}><FiDownload aria-hidden /> Save the brief</a>
       <Next onClick={() => show(false)}>Revise the rules</Next>
@@ -55,7 +56,7 @@ export function Sketchbook() {
         <textarea value={idea} rows={3} maxLength={180} onChange={e => edit(e.target.value)} />
       </label>
       <div className="parameters">
-        <label>Drop roof <output>{distance}</output>
+        <label>Delivery roof <output>{distance}</output>
           <input type="range" min="1" max="4" value={distance} onChange={e => change({ battery, distance:+e.target.value })} />
         </label>
         <label>Battery <output>{battery}</output>
@@ -71,8 +72,9 @@ export function Sketchbook() {
         <button onClick={() => { change(initial); edit(concept) }}>Reset</button>
       </div>
       <button className="action" onClick={() => show(true)} disabled={!reachable || !idea.trim()}>Review the brief →</button>
-      <p className="annotation">I use the two sliders to check the round trip. The pitch stays in this tab.
-        No model reads it. {(!reachable || !idea.trim()) && 'A brief needs a pitch and a route the robot can finish.'}</p>
+      <p className="annotation">Only the sliders affect the suggestions. Your pitch stays in this tab
+        and never goes to an AI model. {!idea.trim() ? 'Enter a pitch to review the brief.'
+        : !reachable && 'The robot needs enough charge to get home before you can review the brief.'}</p>
     </>}
   </Scene>
 }

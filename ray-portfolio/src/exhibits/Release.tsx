@@ -10,34 +10,35 @@ function Builder({ inspect }: Props) {
   return <Scene title="From my desk to a lane" label="Desktop application"
     display={<Capture name="builder" portrait caption="Operator guide · sample release"
       alt="The update builder lists the approved version, three compatible starting versions and a USB destination." />}>
-    <p>We used to carry the entire app over on a USB drive, even for a one-line change.
-      I built a desktop tool so my manager could package an approved release without a terminal.</p>
+    <p>My manager needed a way to put a release together without opening a
+      terminal. I built this tool so he could pick the versions he wanted to
+      update and package just the files that changed.</p>
     <div className="choices" role="group" aria-label="Package type">
       <button aria-pressed={!full} onClick={() => choose(false)}>Incremental</button>
       <button aria-pressed={full} onClick={() => choose(true)}>Full install</button>
     </div>
     <p role="status">{full
       ? 'A new dependency or an unsupported starting version can rule out a patch. A full install sets a new baseline for later updates.'
-      : 'Here, three older versions qualify for a patch. I compare their files against the release and package the changes. Newer installers support up to five compatible starting versions per package.'}</p>
+      : 'This patch works on three older versions. The builder compares each one with the new release and packages the differences. Newer installers support up to five starting versions per package.'}</p>
     <details>
       <summary>From USB to online releases <FiPlus aria-hidden /></summary>
-      <p>I kept the USB path for offline installs. Online, my manager can promote the
-        exact package we tested. The lane verifies a signed manifest and checks the
-        downloaded bytes against the listed digest before installation.</p>
+      <p>My manager can publish the exact package we tested. Each lane verifies
+        the signed manifest and checks the download against the listed digest
+        before installing. If the venue is offline, we can still use a USB drive.</p>
       <p>I extended the builder beyond Darts Standard. XL and Arrowz share code, so
         the builder has to assemble the right assets and check compatibility for each product.</p>
     </details>
-    <Next onClick={() => inspect('rollout')}>Try a mixed venue</Next>
+    <Next onClick={() => inspect('rollout')}>Update three lanes</Next>
   </Scene>
 }
 
 const rollout = [
   ['Check each lane', 'Stage the update', 'The two patches are 20 MB and 15 MB. A full install is 300 MB. Each lane starts from its own installed version.'],
   ['Lane 3 lost its connection', 'Restart lanes 1 and 2', 'The first two lanes have verified their downloads. Neither has confirmed v3 yet. Lane 3 disconnected before installing.'],
-  ['Wait for the running version', 'Check running versions', 'A complete file transfer only tells me the bytes arrived. I need a reply from the app after restart.'],
+  ['Did the update take?', 'Check running versions', 'I know the files made it to both lanes. Now I need the app on each one to restart and tell me which version it’s running.'],
   ['Two lanes confirmed', 'Reconnect and retry lane 3', 'Lane 3 is still on v1. The coordinator can retry that lane without restarting the others.'],
   ['Lane 3 is restarting', 'Verify lane 3', 'Lane 3 has its update. The other two keep running v3 while the operator waits for confirmation.'],
-  ['All three are running v3', 'Reset the venue', 'Each machine has reported the requested version. The operator can now tell the whole venue is up to date.'],
+  ['All three are running v3', 'Reset the venue', 'Lane 3 came back on v3. We didn’t have to touch the first two lanes again.'],
 ]
 function Rollout({ inspect }: Props) {
   const [step, advance] = useState(0)
@@ -78,9 +79,9 @@ function Rollout({ inspect }: Props) {
 }
 
 const usb = [
-  ['current2', '100% copied. Is it running?', 'Lane 04 has every byte of the USB update. It’s still reporting the old version, 1.12.5.'],
-  ['current3', 'Waiting for startup', 'The operator sees Restarting while the new application starts. Losing contact here is different from losing a download.'],
-  ['current4', 'The new version answered', 'The running application reports 1.12.6. Now the operator has a confirmation.'],
+  ['current2', '100% copied. Is it running?', 'The USB copy is done, but lane 04 still reports the old version, 1.12.5.'],
+  ['current3', 'Waiting for startup', 'Lane 04 is restarting. At this point I’m waiting for the app to check back in.'],
+  ['current4', 'Lane 04 is back', 'The app reports 1.12.6. Now I know the new version is running.'],
 ]
 const lan = [
   ['all0', 'One download for the venue', 'In this full installation, the coordinating lane downloads the release. The other eleven queue up.'],
@@ -108,8 +109,8 @@ function Delivery({ inspect }: Props) {
         onClick={() => { select(!!i); advance(0) }}>{label}</button>)}
     </div>
     <p role="status">{caption}</p>
-    <p>These are two separate runs of the operator software in a test environment.
-      I stepped through the states so you can see what the operator knows at each point.</p>
+    <p>I captured these screens during two test runs with simulated hardware.
+      Try switching between a USB update on one lane and a full install across the venue.</p>
     <Next onClick={() => inspect('recovery')}>Find the failures</Next>
   </Scene>
 }
@@ -119,14 +120,14 @@ function Recovery({ inspect }: Props) {
   return <Scene title="What can I safely retry?" label="Operator UI · simulated failures"
     display={<Capture name="attention" caption="Separate test run · needs attention"
       alt="The venue filter isolates failed lanes 05, 13 and 21 and offers Retry failed lanes." />}>
-    <p>I gave the operator a way to filter down to the lanes that need attention.
-      What I do next depends on how far the installer got.</p>
+    <p>Here I’ve filtered the list down to the three lanes that failed.
+      What’s safe to retry depends on how far each one got.</p>
     <div className="choices" role="group" aria-label="Failure point">
       {['Download','Mid-install','After install'].map((label,i) =>
         <button key={i} aria-pressed={i === issue} onClick={() => select(i)}>{label}</button>)}
     </div>
     <p role="status">{[
-      'If the transfer breaks or the package fails validation, the lane hasn’t replaced the running files. I can retry the transfer independently.',
+      'If the download stops or the package fails validation, the installer hasn’t touched the running files. I can retry just that lane.',
       'Before changing files, the incremental installer saves the affected files and records recovery information. Startup checks for unfinished work before launching the game.',
       'A lane can restore its last successful incremental backup if it matches the request. Each lane restores its own prior version. Full installs don’t have this rollback path.',
     ][issue]}</p>

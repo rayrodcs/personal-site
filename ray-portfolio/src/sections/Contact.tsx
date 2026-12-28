@@ -14,6 +14,7 @@ export function Contact() {
             <a href={profileLinks.linkedin}>LinkedIn <FiArrowUpRight aria-hidden /></a>
             <a href={profileLinks.resume} target="_blank" rel="noreferrer">Résumé <FiArrowUpRight aria-hidden /></a>
             <Guestbook contact />
+            <a href="/privacy.html">Privacy</a>
           </div>
         </div>
       </div>

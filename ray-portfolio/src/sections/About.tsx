@@ -7,18 +7,20 @@ export function About() {
           alt="My red RR cap, a blue coupe model, manga and a game controller overlooking the city" />
       </div>
       <div>
-        <p>I’m Ray, a full-stack engineer from New York and one of two developers
-          working on four commercial attractions at LT Equipment. I like following a
-          problem wherever it leads. When a customer calls with a bug I can’t
-          reproduce, I want to see what they did before they hit it.</p>
-        <p>I talk to customers, pitch features, design the screens
-          people use and support the software after our weekly releases.</p>
-        <p>I mentor my teammate through planning, code reviews and debugging.
-          I started writing short architecture notes and demoing changes so
-          they could work through new features more independently.</p>
+        <p>I’m Ray, a full-stack engineer from New York. At LT Equipment, there are
+          two of us writing the software for four commercial attractions.</p>
+        <p>We ship every week. I get to pitch features, design the screens and
+          write the code. I’m also on the phone with customers when something
+          goes wrong, if they need help integrating our software into theirs,
+          or planning a special feature for them.</p>
+        <p>When I can’t reproduce a bug, I ask the customer to walk me through
+          what they did. One time it came down to which screen we started on.
+          I was already in a game and they hadn’t started one yet.</p>
+        <p>I review my teammate’s code and we track down bugs together.
+          When I make a bigger change, I write up how it works and why I
+          made it, then walk them through it.</p>
         <p>I got my start as a research intern in the University at Buffalo’s
-          nanosatellite lab. These days I’m curious about robotics and applied AI,
-          especially where software has to make sense of the physical world.</p>
+          nanosatellite lab. Lately I’ve been interested in robotics and applied AI.</p>
         <p>Outside of work, I’m into games, anime, Formula 1 and cars. That’s why
           there’s a blue coupe parked on my little block of New York.</p>
       </div>

@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash, randomUUID } from 'node:crypto'
+import { daysEnding, fields, today, visitKey } from './counts.mjs'
 
 const list = 'ray:guestbook'
 const limit = 50
@@ -25,12 +26,20 @@ export function localStore(directory) {
   const visitors = new Map()
   const messages = () => read('comments.json', [])
   return {
-    visits(increment) {
+    visits() {
       const count = read('visits.json', 0)
       if (!Number.isSafeInteger(count) || count < 0) throw Error('Invalid visit count')
-      if (!increment) return count
-      write('visits.json', count + 1)
-      return count + 1
+      return count
+    },
+    count(metric, day = today()) {
+      if (!fields.includes(metric)) return
+      if (metric === 'page') write('visits.json', this.visits() + 1)
+      const totals = read('totals.json', {})
+      const first = daysEnding(day)[0]
+      for (const date of Object.keys(totals)) if (date < first) delete totals[date]
+      const row = totals[day] ??= {}
+      row[metric] = (row[metric] ?? 0) + 1
+      write('totals.json', totals)
     },
     messages,
     post(ip, comment) {
@@ -63,11 +72,9 @@ export function redisStore(env) {
   }
   const initial = env.SPOTIFY_REFRESH_TOKEN
   const tokenKey = 'ray:spotify:' + digest(initial || '')
-  const visitKey = env.VERCEL_ENV === 'preview' ? 'ray:visits:preview' : 'ray:visits'
   return {
-    async visits(increment) {
-      // INCR returns the new total atomically, including concurrent arrivals.
-      const result = await command(increment ? 'INCR' : 'GET', visitKey)
+    async visits() {
+      const result = await command('GET', visitKey(env.VERCEL_ENV !== 'production'))
       return Number(result ?? 0)
     },
     async messages() {
