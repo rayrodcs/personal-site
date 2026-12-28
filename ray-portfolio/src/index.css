@@ -1,28 +1,11 @@
 @import 'tailwindcss';
+@import './styles/fonts.css';
+@source not '../scripts/stats';
 @import './styles/sections/hero.css';
 @import './styles/sections/work.css';
 @import './styles/sections/rooms.css';
 @import './styles/sections/neighborhood.css';
 @import './styles/sections/explore.css';
-
-@font-face {
-  font-family: Tomorrow;
-  src: url('@fontsource/tomorrow/files/tomorrow-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: Inter;
-  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 :root {
   --sky: #00051f;

@@ -166,6 +166,8 @@ body:has(.guestbook[open]) { overflow: hidden; }
   color: var(--secondary);
 }
 .book-info { padding: .9rem var(--inset); border-bottom: 1px solid var(--line); }
+.book .book-info a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -.75rem; color: var(--yellow); text-decoration: underline; }
+.book .book-info a:hover { color: var(--paper); }
 .connected::before { content:''; display:inline-block; width:.55em; height:.55em; background:currentColor; margin-right:.55em; }
 .notes {
   flex: 1;

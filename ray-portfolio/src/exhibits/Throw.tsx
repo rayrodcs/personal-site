@@ -4,8 +4,8 @@ import { Capture, Clip, Next, Scene } from './Media'
 
 const turn = [
   ['confirm', 'Confirm the bets', 'Both players bet $100. The projector waits while the players confirm on the touchscreen.', 'Deal the cards', 'Confirm bets'],
-  ['action', 'Red has 15', 'Blue has 20. I turn the projector into a set of targets. The next dart can choose Hit, Double or Stand.', 'Throw at Stand', 'Red to throw'],
-  ['stand', 'Stand lands', 'The projector lights up Stand and the scoreboard acknowledges it. Red is still the active player until the dart comes out.', 'Remove the dart', 'Waiting for removal'],
+  ['action', 'Red has 15', 'Blue has 20. Red can hit, double or stand by throwing at the matching target on the board.', 'Throw at Stand', 'Red to throw'],
+  ['stand', 'Red stands', 'Stand lights up on the projector and the scoreboard shows Red’s choice. It’s still Red’s turn until the dart comes out.', 'Remove the dart', 'Waiting for removal'],
   ['advance', 'Blue takes the turn', 'The target clears. The projector changes team color and the scoreboard puts Blue first. What if Red meant to hit?', 'Correct the last throw', 'Blue to throw'],
   ['action', 'Back to Red’s decision', 'Correcting a throw has to restore the hand, the targets and the active player together. Here’s Red’s original 15 again.', 'Throw at Hit', 'Red to throw'],
   ['hit', 'Pick a moving card', 'This time Red chose Hit. The next dart picks a card from the moving grid. The scoreboard still has Red up because the turn hasn’t ended.', 'Replay the turn', 'Red selects a card'],
@@ -82,8 +82,8 @@ export function Axes({ inspect }: { inspect: Inspect }) {
       <div className="venue-title">Throws recorded <b>{state ? 1 : 0}</b></div>
       <div className="venue-title">Points <b>{state ? score : '–'}</b></div>
     </div>}>
-    <p>An axe can stay in the board across several camera frames. Adapting a game means
-      separating a new throw from a repeated sighting, even when it scores zero.</p>
+    <p>When an axe sticks in the board, the camera keeps seeing it.
+      I have to count that as one throw, even if it’s worth zero points.</p>
     <div className="choices" role="group" aria-label="Simulated impact">
       {strikes.map(([name],i) => <button key={name} aria-pressed={point === i} onClick={() => {
         aim(i); change(0)

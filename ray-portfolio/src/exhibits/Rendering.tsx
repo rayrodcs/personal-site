@@ -40,13 +40,14 @@ export function Frames({ still, inspect }: Props) {
     </div>
     <p className="measure"><strong>{trimmed ? '62.5' : '346.2'} MiB</strong> of raw RGBA pixels across all three sheets</p>
     <details>
-      <summary>How I checked the saving <FiPlus aria-hidden /></summary>
+      <summary>How I got those numbers <FiPlus aria-hidden /></summary>
       <p>Originally each frame was 500 × 500 pixels. The sides now use 171 × 272 each,
         the center 156 × 272. Multiply by 121 frames and four bytes per pixel.
         That’s about 82% fewer bytes for these sheets.</p>
-      <p>Comparing the original frames with the restored ones showed the same visible
-        pixels across all 363 frames. This page uses a scaled sample. The calculation
-        excludes browser overhead, GPU memory and compressed file sizes.</p>
+      <p>I compared all 363 frames before and after trimming. Once I put each
+        frame back in position, every visible pixel matched. You’re seeing a
+        scaled sample here. The numbers exclude browser overhead, GPU memory
+        and compressed file sizes.</p>
     </details>
     <Next onClick={() => inspect('interfaces')}>See the touchscreen redesign</Next>
   </Scene>
@@ -55,7 +56,7 @@ export function Frames({ still, inspect }: Props) {
 const products = [
   ['standard', 'Darts Standard', 'In the 2025 layout, players scrolled through categories above two team controls. I added category shortcuts and made team requirements visible on the games.'],
   ['xl', 'Darts XL', 'Hit the Jackpot used to be one tile in a scrolling grid. I added a larger preview so players could see the game in action before choosing it.'],
-  ['arrowz', 'Arrowz', 'Arrowz and XL shared the same scrolling grid, with artwork specific to each product. I kept that distinction when I added the carousel and video previews.'],
+  ['arrowz', 'Arrowz', 'Arrowz and XL used the same scrolling grid. When I switched them to a carousel with video previews, I kept the artwork specific to each game and product.'],
   ['axes', 'Axes', 'I brought the category shortcuts and denser rows to the axe lanes while keeping the game’s original proportions and team restrictions.'],
 ]
 function Compare({ product, name }: { product: string, name: string }) {
@@ -94,9 +95,9 @@ export function Interfaces({ performance, inspect, still }: Props & { performanc
         onClick={() => select(i)}>{title}</button>)}
     </div>
     <p role="status">{note}</p>
-    <p>I wanted people to feel the tap immediately. On XL and Arrowz the buttons give
-      feedback as soon as a finger goes down. I also changed how long the catalog
-      waits for video when the media is slow.</p>
+    <p>On XL and Arrowz, I changed the buttons to give feedback when you
+      press down, before you lift your finger. I also shortened the wait
+      for slow video previews.</p>
     <Clip name="carousel" label="Watch the Arrowz carousel" still={still}
       description="The featured selection moves from Hit the Jackpot to Training Grounds and then Multi-Strike. The video preview changes with the highlighted game." />
     <Next onClick={() => inspect(performance ? 'timing' : 'throw')}>
@@ -110,13 +111,13 @@ const tests = [
     note: 'I shortened the fallback wait for video from 250 to 100 ms. I measured from sending the game-step message until the catalog accepted input.',
     method: 'I forced the media readiness check to stay false for 20 taps per product and mode. All taps reached an interactive catalog. P95 is the 95th percentile.',
     rows: [['XL median',283,132], ['XL p95',301,147], ['Arrowz median',281,134], ['Arrowz p95',296,146]] },
-  { label: 'Loading', title: 'Why wait in line?', units: 'ms',
+  { label: 'Loading', title: 'Loading the touchscreen in parallel', units: 'ms',
     note: 'I loaded independent pieces of the touchscreen in parallel. I timed the first request through the last response, just one part of startup.',
     method: 'I added 30 ms of artificial delay per request and compared median times across five page loads per mode for each product.',
     rows: [['XL median',654,55], ['Arrowz median',693,66]] },
   { label: 'Video', title: 'Leave the video playing', units: 'calls',
     note: 'Repeated game-state messages could request playback again even when the right preview was running. I skipped that work when the selection hadn’t changed.',
-    method: 'A separate local fixture sent 20 unchanged broadcasts. I counted play calls during those messages. Runs with one, three and five slides gave the same result.',
+    method: 'I sent the same game state 20 times and counted how often the code called play. I got the same result with one, three and five slides.',
     rows: [['XL',20,0], ['Arrowz',20,0]] },
 ] as const
 export function Timing({ inspect }: Pick<Props, 'inspect'>) {

@@ -23,8 +23,9 @@ const links = {
 
 function StoryEnd({ id }: { id: RoomId }) {
   if (id === 'software-distribution') return <>
-    <p>If a lane drops offline before installing, the others can finish.
-      I kept incremental USB updates for venues with unreliable internet.</p>
+    <p>If one lane goes offline before it installs the update, the others can
+      still finish. I kept the USB option, too. Even with a spotty connection,
+      an operator can install just the files that changed.</p>
     <details>
       <summary>How a lane chooses and checks an update <FiPlus aria-hidden /></summary>
       <p>My manager approves and publishes the release. Each lane uses a signed
@@ -41,49 +42,52 @@ function StoryEnd({ id }: { id: RoomId }) {
     <p>A customer called because they couldn’t calibrate a touchscreen. It
       worked every time I tried it on our machines. Then we compared where we
       started. I was already in a game. They were on the idle screen.</p>
-    <p>Calibration needed a canvas to draw its targets, and we only created one
-      when a game started. I made it available from the idle screen for that customer.
-      On Monday I shipped the change more broadly and made it easier to exit
-      calibration, too.</p>
+    <p>Calibration needed a canvas to draw the targets on, and we only
+      created one when a game started. That Saturday I made the canvas
+      available from the idle screen for that customer. On Monday I rolled
+      out the fix more broadly and made it easier to exit calibration.</p>
     <details>
       <summary>What I built across four attractions <FiPlus aria-hidden /></summary>
       <p>I work on Krazy Darts Standard, Krazy Darts XL, Krazy Arrowz and Krazy Axes.
-        XL and Arrowz share a codebase. A port can mean reworking the controls,
-        target geometry and the way a throw ends.</p>
+        XL and Arrowz share a codebase. When I move a game from one product to
+        another, I often have to change the controls, resize the targets or
+        rethink how the game knows a throw is over.</p>
       <p><strong>Royal Twenty-one.</strong> I built the Standard controller and its three
         displays, then adapted the game for XL and Arrowz. I still need to verify the
         Axes port on physical hardware.</p>
       <p><strong>Naval Battle.</strong> I built the core game, adapted it across products
         and corrected a scoring issue that affected fairness. A teammate developed
         the variant for brighter venues.</p>
-      <p><strong>Hit the Jackpot.</strong> I worked on the reels, payouts and product adaptations.
-        The cabinet shows how I fit the animations into less space.</p>
+      <p><strong>Hit the Jackpot.</strong> I worked on the reels and payouts
+        and helped adapt the game for other products. You can see how I cut
+        down the size of the reel animations in the arcade cabinet.</p>
       <p><strong>Drop It.</strong> I adapted the existing Standard game for XL and Arrowz,
         including the physics that determine where a piece lands.</p>
-      <p><strong>Training Grounds.</strong> My teammate worked on the earlier XL version.
-        My work on this format was in Standard and Axes.</p>
+      <p><strong>Training Grounds.</strong> My teammate worked on the earlier XL
+        version. I worked on Standard and Axes.</p>
     </details>
   </>
   if (id === 'animation-rendering') return <details>
     <summary>How I kept the displays responsive <FiPlus aria-hidden /></summary>
-    <p>I made the loader keep active animations in memory and evict the least recently
-      used inactive sheets first. Games without a trimmed sheet can still use the original.</p>
-    <p>Repeated idle messages could restart video playback. I stopped requesting playback
-      when the right clip was already playing and kept the outgoing frame visible until
-      the next clip was ready to draw.</p>
+    <p>I keep the animations that are playing in memory. When I need to free
+      up space, I start with the sprite sheets that haven’t been used in the
+      longest time. Games without a trimmed sheet can still use the original.</p>
+    <p>Sometimes the game would keep telling the screen it was idle, and
+      each message could restart the same video. I added a check to leave
+      it alone if it was already playing. When the video does change, I keep
+      the last frame on screen until the next clip is ready.</p>
   </details>
   if (id === workshop) return <>
-    <p>I wanted the block to feel like a place you could come back to. The
-      foot of each sprite stays anchored as Ray changes direction. The contact
-      shadow follows the same point, even as the character gets smaller on
-      the way to the garage.</p>
-    <p>I export the moving pieces as a sprite atlas. Every 80 milliseconds,
-      the canvas draws the frame each layer needs. That lets the train pass
-      on a much longer schedule than a blink.</p>
-    <p>The windows and doors have real links positioned over the artwork.
-      I use separate coordinates for the phone composition so the links line
-      up even though I moved the buildings. The Work index gets the same
-      stories without needing the canvas at all.</p>
+    <p>My character gets smaller as I walk toward the garage. To keep my
+      feet on the sidewalk when I turn, I line up every frame of the walk
+      and the shadow underneath it at the same point.</p>
+    <p>I export the moving parts as a sprite atlas. Every 80 milliseconds,
+      the canvas draws the right frame for each layer. That’s how I can time
+      a blink separately from the train going by.</p>
+    <p>The windows and doors are ordinary links laid over the artwork.
+      I moved the buildings around to fit a phone, so I gave the links a
+      second set of coordinates. You can also get to every story from
+      the Work index, even if the canvas never loads.</p>
   </>
   return null
 }

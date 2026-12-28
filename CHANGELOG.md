@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.2 — Neighborhood Notes — 2026-12-28
+
+### Added
+
+- A Privacy link explains what the site counts and how the guestbook works.
+- A private dashboard runs locally and shows daily totals for page loads, résumé requests and selected demo files. Daily totals expire after 90 days.
+
+### Changed
+
+- The rooftop TV keeps its existing total and now counts page loads, including refreshes. Exploring rooms leaves the count alone.
+- Ray tells the stories behind all seven projects in his own words, from walking updates between buildings on a USB drive to troubleshooting a touchscreen with a customer.
+
 ## 1.4.1 — Forward-Deployed Résumé — 2026-12-27
 
 ### Changed

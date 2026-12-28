@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control · Ray Rodriguez</title>
+  <link rel="icon" href="/rr.webp">
+  <link rel="stylesheet" href="/report.css">
+  <script type="module" src="/report.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <h1><img src="/rr.webp" width="64" height="27" alt="RR">Mission Control</h1>
+      <p>Neighborhood activity</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <fieldset disabled>
+        <legend>Reporting period</legend>
+        <button value="1" aria-pressed="false">Today</button>
+        <button value="7" aria-pressed="true">7 days</button>
+        <button value="30" aria-pressed="false">30 days</button>
+        <button value="90" aria-pressed="false">90 days</button>
+      </fieldset>
+      <div class="connection">
+        <span id="status" role="status">Reading totals…</span>
+        <button id="refresh" aria-label="Refresh totals" title="Refresh totals" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 3v6h-6M3 21v-6h6M3.6 9a9 9 0 0 1 15-3L21 9M3 15l2.4 3a9 9 0 0 0 15-3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <section id="notice" hidden>
+      <h2></h2>
+      <p></p>
+    </section>
+    <div id="results" hidden>
+      <dl class="summary" aria-live="polite">
+        <div><dt>All-time visits</dt><dd id="lifetime"></dd></div>
+        <div><dt>Page loads</dt><dd id="page"></dd></div>
+        <div><dt>Résumé requests</dt><dd id="resume"></dd></div>
+      </dl>
+      <p id="coverage" hidden></p>
+      <section class="traffic">
+        <div class="chart-head"><h2>Street traffic</h2><span id="reading"></span></div>
+        <div class="chart">
+          <div class="grid" aria-hidden="true"></div>
+          <div class="plot">
+            <div id="bars" aria-hidden="true"></div>
+            <input type="range" min="0" step="1" aria-label="Inspect page loads by date">
+          </div>
+          <div id="labels" aria-hidden="true"></div>
+        </div>
+      </section>
+      <div class="files">
+        <section>
+          <h2>Demo image requests</h2>
+          <dl id="images"></dl>
+        </section>
+        <section>
+          <h2>Recording requests</h2>
+          <dl id="clips"></dl>
+        </section>
+      </div>
+      <details>
+        <summary>Daily counts</summary>
+        <div class="table" tabindex="0" role="region" aria-label="Daily totals in New York time">
+          <table>
+            <caption>New York time · Most recent first</caption>
+            <thead><tr><th>Date</th><th>Loads</th><th>Résumé</th><th>Images</th><th>Clips</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+    <details>
+      <summary>What these numbers mean</summary>
+      <p>The rooftop TV keeps a running total. Earlier visits counted once per tab. New page loads include refreshes. Moving between rooms doesn’t add a page load.</p>
+      <p>Each demo uses one image as a signal of interest. The builder screen, first projector image and reel sheet load when someone explores those examples. The two videos load on demand.</p>
+      <p>These totals count file requests. A request doesn’t tell you who visited, whether they read the résumé or how far they got in a video. Caching can skip requests. Bots, retries and repeated requests starting at byte zero can add extras.</p>
+      <p>Each period ends today in New York. A dash means no counts were recorded for that day. The last 90 days are available, starting when daily counting was enabled.</p>
+    </details>
+  </main>
+</body>
+</html>

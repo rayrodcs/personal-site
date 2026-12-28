@@ -38,7 +38,7 @@ details p { padding-top: .5rem; }
 .email { color: #65c6ff; font-size: clamp(1.2rem, 3.1vw, 2.1rem); font-weight: 700; letter-spacing: -.025em; }
 .profiles { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1rem; }
 .profiles a { display: inline-flex; gap: .25em; align-items: center; min-height: 44px; }
-footer .action { margin-top: 2rem; }
+footer > .action { margin-top: 2rem; }
 @media (max-width: 720px) {
   .index a { grid-template-columns: 1fr auto; gap: .5rem; }
   .index svg { grid-area: 1 / 2; }

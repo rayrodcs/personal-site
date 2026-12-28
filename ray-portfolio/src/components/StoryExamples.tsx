@@ -144,7 +144,7 @@ function ArcadeDemo({ open, id, onError, inspect }: Props) {
           {hit ? 'Reset target' : 'Try a center hit'} <FiArrowRight aria-hidden />
         </button>
       </> : mode === 1 ? <>
-        <p role="status">{fixed ? 'The handshake holds the next turn until both displays report ready.'
+        <p role="status">{fixed ? 'With the handshake, the game waits for both displays before starting the next turn.'
           : 'A late reply leaves the projector behind while the touchscreen moves on.'}</p>
         <Advance reset={fixed} action={() => setFixed(!fixed)}>{fixed ? 'Replay the delay' : 'Use the handshake'}</Advance>
       </> : <>
@@ -235,8 +235,8 @@ export function Workshop(props: Props) {
     </Plate>
     <div className="demo">
       <h2>Rooftop courier</h2>
-      <p>Give a robot a delivery route and a battery limit. See what breaks, then revise the rules.
-        This example runs locally with scripted suggestions.</p>
+      <p>Pick a rooftop and see if the robot has enough charge to make the
+        round trip. The suggestions are scripted and run in your browser.</p>
     </div>
   </>
   return <StreetInspector {...props} />

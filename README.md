@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog · v1.4.1](CHANGELOG.md)
+[Changelog · v1.4.2](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
@@ -33,11 +33,37 @@ npm run dev
 
 Vite will print the local development URL in the terminal.
 
-## Rooftop visit counter
+## Rooftop TV and privacy
 
-The TV counts one visit per browser tab session, including visits that start at a project link. A session flag keeps reloads and room changes from counting again. If the browser blocks session storage, the flag lasts until the page reloads. The total starts when counting is enabled. It measures visits, so the same person can visit more than once.
+The TV carries over the previous lifetime total, which counted once per tab. It now counts requests for the main HTML document, including refreshes and arrivals at direct project links. Room changes and the TV’s once-a-minute refresh do not add visits. The public endpoint `GET /api/visits` only reads the lifetime total. A background increment may appear on the next refresh.
 
-The page registers an arrival through `POST /api/visits` and reads the total with `GET /api/visits` every minute while the tab is visible. Only the total is stored on the server. Local Vite sessions use `.neighborhood/visits.json`. Hosted visits use the existing Redis connection with separate keys for production (`ray:visits`) and Vercel previews (`ray:visits:preview`).
+[Vercel Routing Middleware](https://vercel.com/docs/routing-middleware) and the local Vite servers count a short list of existing requests. No analytics script, browser storage or visitor identifier is needed. A daily counter in New York time records page loads, résumé PDF requests, three demonstration images (Update Manager builder, Royal Twenty-one opening projector image, reel sheet) and two recordings (Arrowz carousel and card selection). Each day expires after 90 days. No past days are reconstructed from the lifetime total.
+
+Only GETs qualify. The counter skips recognized prefetches, room artwork, background polls and ranges that start after byte zero. Browser caching can suppress requests. Retries, bots and repeated initial ranges can add extra counts. These numbers cannot establish unique visitors, project views, completed downloads, playback duration, contact attempts or individual activity.
+
+The [privacy page](ray-portfolio/privacy.html) is a standalone document linked from Contact and the guestbook. Vercel handles operational logging separately. Before releasing, confirm the actual logging, retention, backups and access settings with the hosting providers and check the notice against them.
+
+## Mission Control
+
+Run these commands from `ray-portfolio`. Only the selected report source is used. The server binds to `127.0.0.1`. Press Ctrl+C to stop it.
+
+| Command | Source | Local address |
+| --- | --- | --- |
+| `npm run stats -- --sample` | Fictional sample, works offline | [Sample](http://127.0.0.1:4311/) |
+| `npm run stats -- --local` | Activity from local dev or preview | [Local](http://127.0.0.1:4312/) |
+| `npm run stats` | Read-only production totals | [Production reader](http://127.0.0.1:4310/) |
+
+Choose Today, 7, 30 or 90 days. Hover or drag across the chart, use the arrow keys, or expand Daily counts. A dash marks missing data. Refresh fetches one snapshot. The production reader uses a pipeline of 91 reads, with no automatic polling. The dashboard and its data endpoint are excluded from the public build.
+
+### Set up the production reader
+
+1. Once approved, create a dedicated [Upstash ACL user](https://upstash.com/docs/redis/troubleshooting/readonly_connection) for the report. Start with no privileges. Allow just `+get +hmget` on `~ray:visits ~ray:stats:production:*`. Keep access to the guestbook, Spotify, preview data and all write commands disabled.
+2. Generate a [REST token for that user](https://upstash.com/docs/redis/features/restapi) with `ACL RESTTOKEN`. Avoid the database-wide tokens, including the general read-only one. The dashboard never needs the site’s write credentials.
+3. Put only the database HTTPS URL and dedicated token in the ignored file `ray-portfolio/.env.stats.local`. The variables are `STATS_REDIS_REST_URL` and `STATS_REDIS_REST_TOKEN`. Keep them off Vercel, out of Git and out of all `VITE_` variables. Restart the dashboard after changing them.
+
+Hosted counting uses the site's existing Redis credentials. Check that Vercel exposes `VERCEL_ENV=production` on the production deployment. Production uses `ray:visits` and `ray:stats:production:YYYY-MM-DD`. Other hosted environments use `ray:visits:preview` and `ray:stats:preview:YYYY-MM-DD`. Local Vite uses `.neighborhood/visits.json` and `.neighborhood/totals.json` and prunes expired dates on the next counted request.
+
+After an approved preview deployment, check a page refresh, a résumé request and a demo against the preview keys. Verify the lifetime count is preserved when production switches over. If the store is unavailable, requests continue to the original files and the counters can miss requests. No client events are queued for replay.
 
 ## Listening status and guestbook
 
@@ -65,7 +91,8 @@ For hosted Spotify, provide `SPOTIFY_CLIENT_ID` and `SPOTIFY_REFRESH_TOKEN` as s
 npm run dev      # Start the development server
 npm run build    # Type-check and create a production build
 npm run lint     # Run ESLint
-npm test         # Check guestbook and playback handlers
+npm test         # Check requests, reporting, guestbook, exhibits and playback
+npm run stats    # Start the local production reader
 npm run preview  # Preview the production build locally
 ```
 

@@ -85,7 +85,7 @@ function Introduction({ skip }: { skip: boolean }) {
           {role.slice(0, skip ? role.length : count)}<i className="cursor" />
           <span style={{visibility:'hidden'}}>{role.slice(skip ? role.length : count)}</span>
         </span><br />
-        <span className="reveal">I build cloud services, web apps and software that runs on real hardware.</span>
+        <span className="reveal">I build web apps, cloud services and software that talks to hardware.</span>
       </p>
       <a className="action reveal" href="#work">Explore my work <FiArrowRight aria-hidden /></a>
     </div>

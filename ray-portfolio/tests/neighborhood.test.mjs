@@ -18,35 +18,32 @@ async function serve(t, handler) {
   return 'http://127.0.0.1:' + server.address().port
 }
 
-test('the rooftop count persists and reads, links and invalid requests never increment it', async t => {
+test('the rooftop endpoint only reads the existing total, even for old clients', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'ray-visits-'))
+  writeFileSync(join(dir, 'visits.json'), '123')
   const url = await serve(t, visits(localStore(dir)))
-  const read = () => fetch(url).then(r => r.json())
-  const post = () => fetch(url, { method: 'POST', headers: { 'X-Neighborhood-Visit': '1' } })
-  assert.deepEqual(await read(), { count: 0 })
-  assert.equal((await fetch(url, { method: 'POST' })).status, 403)
-  assert.equal((await fetch(url, { method: 'DELETE' })).status, 405)
-  const first = await post()
+  const first = await fetch(url)
+  assert.deepEqual(await first.json(), { count: 123 })
   assert.equal(first.headers.get('cache-control'), 'no-store')
-  assert.deepEqual(await first.json(), { count: 1 })
-  await Promise.all([post(), post(), post()])
-  assert.deepEqual(await read(), { count: 4 })
-  assert.equal(localStore(dir).visits(false), 4)
+  const old = await fetch(url, { method: 'POST', headers: { 'X-Neighborhood-Visit': '1' } })
+  assert.equal(old.status, 405)
+  assert.equal(old.headers.get('allow'), 'GET')
+  assert.equal((await fetch(url, { method: 'DELETE' })).status, 405)
+  assert.equal(localStore(dir).visits(), 123)
 })
 
-test('hosted visits use one atomic increment and keep previews separate', async t => {
+test('the rooftop reads the correct lifetime key in both environments', async t => {
   const calls = []
   t.mock.method(globalThis, 'fetch', async (_, options) => {
     const [verb, key] = JSON.parse(options.body)
     calls.push([verb, key])
-    return Response.json({ result: verb === 'INCR' ? 13 : '12' })
+    return Response.json({ result: '12' })
   })
   const env = { UPSTASH_REDIS_REST_URL: 'https://example.invalid', UPSTASH_REDIS_REST_TOKEN: 'test' }
-  const live = redisStore(env)
-  assert.equal(await live.visits(false), 12)
-  assert.equal(await live.visits(true), 13)
-  await redisStore({ ...env, VERCEL_ENV: 'preview' }).visits(true)
-  assert.deepEqual(calls, [['GET', 'ray:visits'], ['INCR', 'ray:visits'], ['INCR', 'ray:visits:preview']])
+  const live = redisStore({ ...env, VERCEL_ENV: 'production' })
+  assert.equal(await live.visits(), 12)
+  await redisStore({ ...env, VERCEL_ENV: 'preview' }).visits()
+  assert.deepEqual(calls, [['GET', 'ray:visits'], ['GET', 'ray:visits:preview']])
 })
 
 test('missing storage never supplies a fabricated visit total', async t => {

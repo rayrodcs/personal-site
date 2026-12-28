@@ -131,7 +131,8 @@ export function Guestbook({ contact = false }: { contact?: boolean }) {
           <button aria-label="Close guestbook" onClick={() => dialog.current?.close()}><FiX /></button>
         </header>
         <div className="book-info">
-          <span>Public chat</span>
+          <span>Public chat · <a href="/privacy.html" rel="noreferrer" target="_blank"
+            aria-label="Privacy (opens in a new tab)">Privacy</a></span>
           <span className={value && !failed ? 'connected' : ''}>{failed ? 'Reconnecting…' : value ? 'Live' : 'Connecting…'}</span>
         </div>
         <ol className="notes" ref={list} aria-label="Latest comments" aria-live="polite" tabIndex={0}>
