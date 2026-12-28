@@ -94,7 +94,7 @@ test('local counts carry the TV total forward, prune old dates, and expose only 
     '2026-09-30': { throw: 1 }, [day]: { page: 12, resume: 1 },
   })
   const data = await localReport(dir, day)
-  assert.equal(data.lifetime, 113)
+  assert.equal(data.lifetime, 100)
   assert.equal(data.days[0].counts.throw, 1)
   assert.equal(data.days[1].counts, null)
   assert.equal(data.days.at(-1).counts.resume, 1)
@@ -111,13 +111,13 @@ test('concurrent hosted increments each send a single atomic command with a fixe
   assert.equal(writes.length, 20)
   for (const [verb, script, ...args] of writes) {
     assert.equal(verb, 'EVAL')
-    assert.match(script, /ARGV\[1\] == 'page'.*'INCR'/)
+    assert.doesNotMatch(script, /'INCR'|KEYS\[2\]/)
     assert.match(script, /'HINCRBY'/)
     assert.match(script, /'TTL'.*< 0.*'EXPIRE'/)
-    assert.deepEqual(args, [2, 'ray:stats:production:' + day, 'ray:visits', 'page', 7776000])
+    assert.deepEqual(args, [1, 'ray:stats:production:' + day, 'page', 7776000])
   }
   await countHosted('builder', { ...hosted, VERCEL_ENV: 'preview' }, day)
-  assert.deepEqual(writes.at(-1).slice(3, 6), ['ray:stats:preview:' + day, 'ray:visits:preview', 'builder'])
+  assert.deepEqual(writes.at(-1).slice(3, 5), ['ray:stats:preview:' + day, 'builder'])
   await countHosted('unknown', hosted, day)
   await countHosted('page', {}, day)
   assert.equal(writes.length, 21)
@@ -141,7 +141,7 @@ test('middleware drops query and identity data, and storage failure cannot inter
   assert.equal(res.headers.has('set-cookie'), false)
   assert.equal(writes.length, 1)
   assert.doesNotMatch(JSON.stringify(writes), /unwanted|192\.0\.2\.1/)
-  assert.equal(JSON.parse(writes[0].options.body)[5], 'reel')
+  assert.equal(JSON.parse(writes[0].options.body)[4], 'reel')
 })
 
 test('production reads only the lifetime key and allowlisted daily fields in one read-only pipeline', async t => {

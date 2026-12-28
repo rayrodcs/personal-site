@@ -31,9 +31,14 @@ export function localStore(directory) {
       if (!Number.isSafeInteger(count) || count < 0) throw Error('Invalid visit count')
       return count
     },
+    recordVisit() {
+      const count = this.visits() + 1
+      if (!Number.isSafeInteger(count)) throw Error('Invalid visit count')
+      write('visits.json', count)
+      return count
+    },
     count(metric, day = today()) {
       if (!fields.includes(metric)) return
-      if (metric === 'page') write('visits.json', this.visits() + 1)
       const totals = read('totals.json', {})
       const first = daysEnding(day)[0]
       for (const date of Object.keys(totals)) if (date < first) delete totals[date]
@@ -72,10 +77,14 @@ export function redisStore(env) {
   }
   const initial = env.SPOTIFY_REFRESH_TOKEN
   const tokenKey = 'ray:spotify:' + digest(initial || '')
+  const lifetime = visitKey(env.VERCEL_ENV !== 'production')
   return {
     async visits() {
-      const result = await command('GET', visitKey(env.VERCEL_ENV !== 'production'))
+      const result = await command('GET', lifetime)
       return Number(result ?? 0)
+    },
+    recordVisit() {
+      return command('INCR', lifetime)
     },
     async messages() {
       const rows = await command('LRANGE', list, 0, limit - 1)

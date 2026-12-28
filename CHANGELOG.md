@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.3 — Visit Counter — 2026-12-28
+
+### Fixed
+
+- Fixed visit counter being easily spammable. Refreshing the page or using Back and Forward no longer adds visits to the rooftop TV.
+
 ## 1.4.2 — Neighborhood Notes — 2026-12-28
 
 ### Added

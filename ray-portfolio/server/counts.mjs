@@ -43,9 +43,9 @@ export function daysEnding(day) {
 export const dailyKey = (day, preview = false) => 'ray:stats:' + (preview ? 'preview:' : 'production:') + day
 export const visitKey = (preview = false) => preview ? 'ray:visits:preview' : 'ray:visits'
 
+// Daily page loads include reloads. Only the TV endpoint can record a visit.
 // The first request sets an expiry. Later requests never extend it.
 const increment = `
-  if ARGV[1] == 'page' then redis.call('INCR', KEYS[2]) end
   redis.call('HINCRBY', KEYS[1], ARGV[1], 1)
   if redis.call('TTL', KEYS[1]) < 0 then redis.call('EXPIRE', KEYS[1], ARGV[2]) end
   return 1`
@@ -55,7 +55,7 @@ export async function countHosted(metric, env, day = today()) {
   const token = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN
   if (!url?.startsWith('https://') || !token || !fields.includes(metric)) return
   const preview = env.VERCEL_ENV !== 'production'
-  const command = ['EVAL', increment, 2, dailyKey(day, preview), visitKey(preview), metric, retention * 86400]
+  const command = ['EVAL', increment, 1, dailyKey(day, preview), metric, retention * 86400]
   const response = await fetch(url, {
     method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify(command), signal: AbortSignal.timeout(2500),
