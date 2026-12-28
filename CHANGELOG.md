@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 — Forward-Deployed Résumé — 2026-12-27
+
+### Changed
+
+- The navigation and Contact links now open Ray’s Forward-Deployed Software Engineer résumé. The PDF keeps its existing URL so saved links still work.
+
 ## 1.4.0 — Rooftop TV — 2026-12-26
 
 ### Added
