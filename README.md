@@ -2,7 +2,7 @@
 
 [View the live portfolio](https://rayrod.dev/)
 
-[Changelog · v1.4.0](CHANGELOG.md)
+[Changelog · v1.4.1](CHANGELOG.md)
 
 ![Ray Rodriguez portfolio preview](ray-portfolio/public/og-image.png)
 
